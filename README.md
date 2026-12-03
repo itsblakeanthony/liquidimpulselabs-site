@@ -38,6 +38,13 @@ the link, the first app shows. It works with CSS only, no script.
 The header and footer are repeated in each HTML file, so if you change a link
 there, change it on every page.
 
+## Before an app goes on the App Store
+
+Add the company postal address back to the privacy and terms panels. It was
+taken out while nothing is published; each spot is marked with an HTML comment
+that says "Postal address removed". The RepCharge and Hold the Flow terms also
+need it after "Liquid Impulse Labs ("we", "us")" in their first paragraph.
+
 ## Publishing
 
 Repository, then Settings, then Pages: deploy from a branch, choose the branch
