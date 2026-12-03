@@ -5,7 +5,7 @@ Fluid by design. Charged by nature.
 Static website for Liquid Impulse Labs and its apps, served by
 GitHub Pages at [liquidimpulselabs.com](https://liquidimpulselabs.com).
 Plain HTML and CSS only: no frameworks, no build step, no tracking scripts
-(one small script closes the Apps menu).
+(one small script closes the header menu).
 
 | File                | Purpose                                            |
 |---------------------|----------------------------------------------------|
@@ -43,11 +43,11 @@ the link, the first app shows. It works with CSS only, no script.
 The header and footer are repeated in each HTML file, so if you change a link
 there, change it on every page.
 
-The header has one Apps menu listing every app (a `details` element, so it
-works without script; `assets/menu.js` only closes it with Escape or a click
-outside). To add an app, add a line to the menu on every page, and mark the
-app's own page with `aria-current="page"` and `class="is-current"` on its
-summary.
+The header has one hamburger menu holding every app, then Home, Support,
+Privacy and Terms (a `details` element, so it works without script;
+`assets/menu.js` only closes it with Escape or a click outside). To add an app,
+add a line to the menu on every page, and mark the page you are on with
+`aria-current="page"`.
 
 ## Publishing
 
