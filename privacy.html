@@ -339,19 +339,19 @@
         <summary><h2>1. What the app uses on your PC</h2></summary>
       <p>To do its job, the app reads some information on your PC. None of it leaves your PC.</p>
       <ul>
-        <li><strong>Camera in use:</strong> whether any camera is streaming, from Windows. The app does not open the camera or see its picture.</li>
+        <li><strong>Camera in use:</strong> whether any camera is streaming, from Windows, and only while automatic mode is on. The app does not open the camera, see its picture or see which app is using it.</li>
         <li><strong>Light sensor:</strong> if your PC has an ambient light sensor and you choose In low light, how bright the room is.</li>
         <li><strong>Your time zone and region:</strong> to work out sunset and sunrise. If you add your latitude and longitude to the settings file, those are used instead. The app does not use Windows location services.</li>
-        <li><strong>Your screens:</strong> their size and scaling, and their brightness if you turn on Boost screen brightness.</li>
+        <li><strong>Your screens:</strong> their size, scaling and brightness. The app reads brightness to see whether Boost screen brightness can work, and changes it only while Boost is on.</li>
       </ul>
       </details>
       <details class="section" id="rl-s2">
         <summary><h2>2. What the app saves</h2></summary>
-      <p>The app saves your settings in <code>%APPDATA%\RingLight\settings.ini</code>, and any errors in <code>%APPDATA%\RingLight\error.log</code>. If you turn on Start with Windows, it adds an entry for itself to your Windows start-up list. These stay on your PC. We do not receive a copy.</p>
+      <p>The app saves your settings in <code>%APPDATA%\RingLight\settings.ini</code>, any errors in <code>%APPDATA%\RingLight\error.log</code>, and a status report in <code>%APPDATA%\RingLight\status.txt</code> when you ask for one. If you turn on Start with Windows, it adds itself to the programs Windows starts when you sign in. These stay on your PC. We do not receive a copy.</p>
       </details>
       <details class="section" id="rl-s3">
         <summary><h2>3. Information you send us</h2></summary>
-      <p>When you email us, we receive your email address, what you write and anything you attach, such as a status report or error log. Please check an attachment before you send it. We use this only to reply to you, give you support and fix problems, based on our legitimate interests. Emails you send us are deleted within 12 months.</p>
+      <p>When you email us, we receive your email address, what you write and anything you attach, such as a status report or error log. Please check an attachment before you send it: a status report shows the place used for sunset times, which is your exact position if you added it to the settings file, and an error log can include your Windows user name in file paths. We use this only to reply to you, give you support and fix problems, based on our legitimate interests. Emails you send us are deleted within 12 months.</p>
       </details>
       <details class="section" id="rl-s4">
         <summary><h2>4. Downloading the app and the website</h2></summary>
@@ -363,12 +363,12 @@
       </details>
       <details class="section" id="rl-s6">
         <summary><h2>6. Your rights</h2></summary>
-      <p>Under UK data protection law (UK GDPR) you can ask to access, correct or delete personal data we hold about you, to restrict or object to how we use it, and to receive a copy. The only personal data we hold is what you email us. To delete the app's own data, quit the app and delete the <code>%APPDATA%\RingLight</code> folder.</p>
+      <p>Under UK data protection law (UK GDPR) you can ask to access, correct or delete personal data we hold about you, to restrict or object to how we use it, and to receive a copy. The only personal data we hold is what you email us. To delete the app's own data, turn off Start with Windows, quit the app, then delete the <code>%APPDATA%\RingLight</code> folder.</p>
       <p>To make a request, email <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a>. We will respond within one month, and there is normally no charge. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>, though we would appreciate the chance to help first.</p>
       </details>
       <details class="section" id="rl-s7">
         <summary><h2>7. Changes to this policy</h2></summary>
-      <p>If a future version of the app works differently, we will update this policy and its effective date before that version is released.</p>
+      <p>If a future version of the app works differently, we will update this policy and its effective date before that change is published on GitHub.</p>
       </details>
       <details class="section" id="rl-s8">
         <summary><h2>8. Contact</h2></summary>
