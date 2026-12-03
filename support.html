@@ -22,6 +22,7 @@
         <a href="index.html">Home</a>
         <a href="repcharge.html" class="nav-rc">RepCharge</a>
         <a href="holdtheflow.html" class="nav-htf">Hold the Flow</a>
+        <a href="ringlight.html" class="nav-rl">RingLight</a>
         <a href="support.html" aria-current="page">Support</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
@@ -35,6 +36,7 @@
     <nav class="app-picker" aria-label="Choose an app">
       <a class="repcharge" href="#repcharge">RepCharge</a>
       <a class="holdtheflow" href="#holdtheflow">Hold the Flow</a>
+      <a class="ringlight" href="#ringlight">RingLight</a>
     </nav>
 
     <div class="app-docs">
@@ -126,6 +128,52 @@ Calf raise 3 x 12 to 15</code></pre>
       <h2>Common questions</h2>
       <p><strong>Does the game need an internet connection?</strong> No. It can be played fully offline. Game Center leaderboards need a connection, and are optional.</p>
       <p><strong>Where is my data stored?</strong> On your device, and in your own iCloud account if iCloud is on. See our <a href="privacy.html#holdtheflow">privacy policy</a>.</p>
+      <h2>Contact</h2>
+      <ul>
+        <li>Help and Support: <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a></li>
+        <li>Privacy and data requests: <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a></li>
+        <li>General enquiries: <a href="mailto:contact@liquidimpulselabs.com">contact@liquidimpulselabs.com</a></li>
+      </ul>
+    </section>
+    <section class="app-doc ringlight" id="ringlight" aria-label="RingLight">
+      <p class="meta"><strong>RingLight, by Liquid Impulse Labs</strong></p>
+      <p>RingLight is an early version. We will add to this page as it develops.</p>
+      <h2>Contact support</h2>
+      <p>Email <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a>. To help us help you sooner, tell us your Windows version, how many screens you use and what happened. If you can, attach the report from <code>RingLight.exe -Status</code> and the error log (see below).</p>
+      <h2>Getting started</h2>
+      <ul>
+        <li>Download RingLight from <a href="https://github.com/itsblakeanthony/ringlight">GitHub</a>. If it came as a ZIP, extract the whole ZIP first.</li>
+        <li>Double-click <code>build.cmd</code>. It uses the C# compiler that is part of Windows, so there is nothing to install, and it makes <code>RingLight.exe</code> next to it. That one file is the whole program.</li>
+        <li>Windows may ask whether to run <code>build.cmd</code> or <code>RingLight.exe</code>, because they came from the internet and are not signed. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        <li>If your PC blocks unsigned programs, as many work PCs do, use the script version on the <code>cmd</code> branch. It is the same program.</li>
+      </ul>
+      <h2>Using RingLight</h2>
+      <ul>
+        <li><strong>Open the controls:</strong> click the small sun pill on the top of the ring, or the ring icon in the notification area (it may be under the <code>^</code> arrow).</li>
+        <li><strong>Turn the light on or off:</strong> press Ctrl+Alt+L, or use the switch at the top of the controls.</li>
+        <li><strong>Reach something under the ring:</strong> point at it. The light fades around the pointer and clicks pass through.</li>
+        <li><strong>On for now, Off for now:</strong> switching by hand in automatic mode lasts until automatic mode next switches the light, or a camera stops being used.</li>
+        <li><strong>Quit:</strong> open the controls and choose <strong>Quit</strong>.</li>
+      </ul>
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li><strong>See what RingLight is doing:</strong> in a Command Prompt or PowerShell window opened in its folder, run <code>.\RingLight.exe -Status</code>. It shows the mode, the schedule, sunset times and the camera state.</li>
+        <li><strong>Errors:</strong> any errors are written to <code>%APPDATA%\RingLight\error.log</code>.</li>
+        <li><strong>Automatic mode is not offered:</strong> it needs Windows to report which cameras are in use. On a PC whose Windows does not, RingLight says so and stays in manual mode.</li>
+        <li><strong>In low light is not offered:</strong> it needs a PC with an ambient light sensor.</li>
+        <li><strong>Boost screen brightness does nothing:</strong> it works only on screens that accept brightness commands from the PC.</li>
+        <li><strong>Building again:</strong> quit RingLight first. Windows will not replace a program that is running.</li>
+      </ul>
+      <h2>Settings file</h2>
+      <p>Settings are kept in <code>%APPDATA%\RingLight\settings.ini</code>. Two things can only be set there. Edit the file while RingLight is not running.</p>
+      <ul>
+        <li><code>Latitude=51.5074</code> and <code>Longitude=-0.1278</code>: your position, for exact sunset and sunrise times. West and south are negative.</li>
+        <li><code>Hotkey=Ctrl+Shift+F9</code>: the shortcut that turns the light on and off. It must include Ctrl, Alt or Win. Use <code>None</code> for no shortcut.</li>
+      </ul>
+      <h2>Common questions</h2>
+      <p><strong>Does RingLight open my camera?</strong> No. It reads Windows' own report of which cameras are streaming.</p>
+      <p><strong>Why can't I see the ring in a screenshot?</strong> Hide from screen sharing is on by default. Turn it off in More options to include the ring.</p>
+      <p><strong>Where is my data stored?</strong> Only on your PC. See our <a href="privacy.html#ringlight">privacy policy</a>.</p>
       <h2>Contact</h2>
       <ul>
         <li>Help and Support: <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a></li>

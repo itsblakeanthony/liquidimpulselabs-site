@@ -11,6 +11,7 @@ Plain HTML and CSS only: no frameworks, no build step, no tracking scripts.
 | `index.html`        | Company home page, with a box for each app         |
 | `repcharge.html`    | RepCharge app page                                 |
 | `holdtheflow.html`  | Hold the Flow game page                            |
+| `ringlight.html`    | RingLight Windows app page                         |
 | `support.html`      | Support, with a panel for each app                 |
 | `privacy.html`      | Privacy policy, with a panel for each app          |
 | `terms.html`        | Terms of use, with a panel for each app            |
@@ -22,13 +23,15 @@ Colours: anything Liquid Impulse Labs is yellow (`--lil-yellow`), including
 the header, footer, home page and the page itself on support, privacy and
 terms. RepCharge content is red orange (`--repcharge-accent`), inside elements
 with the `repcharge` class. Hold the Flow content is blue (`--flow-blue`),
-inside elements with the `holdtheflow` class. That covers the app pages, the
+inside elements with the `holdtheflow` class. RingLight content is warm amber
+(`--ringlight-warm`, with `--ringlight-cool` as the spark), inside elements with
+the `ringlight` class. That covers the app pages, the
 app boxes on the home page, the app nav links, and each app's button and
 panel on support, privacy and terms.
 
 Support, privacy and terms: one page each, with an app selector. Each app's
 complete document is a panel, and a link opens it directly, for example
-`privacy.html#repcharge` or `privacy.html#holdtheflow` (use these for each
+`privacy.html#repcharge`, `privacy.html#holdtheflow` or `privacy.html#ringlight` (use these for each
 app's privacy policy and support URLs in App Store Connect). With no app in
 the link, the first app shows. It works with CSS only, no script.
 
