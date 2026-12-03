@@ -11,6 +11,9 @@
   --repcharge-accent: #FE3D23;
   --repcharge-bolt: #FFC933;  /* the bolt yellow, sampled from the two tone RepCharge logo */
   --flow-blue: #3DA5FF;  /* Hold the Flow: water and electricity blue, paired with the company yellow */
+  --ringlight-warm: #FFBA5E;  /* RingLight: the warm end of its colour slider */
+  --ringlight-cool: #C8DCFE;  /* RingLight: the cool end of its colour slider */
+  --ringlight-glow: #FFF0D4;  /* RingLight: the cream ring in its icon */
   /* Couch Potato, from its brand board: Royal Blue leads, Sunshine Yellow is the spark,
      and the app's night mode navy fills its cards so it reads apart from Hold the Flow. */
   --cp-blue: #3B99FC;
@@ -28,6 +31,9 @@
 /* Hold the Flow content only: blue leads, the company yellow is the spark. */
 .holdtheflow { --accent: var(--flow-blue); }
 .holdtheflow h2 { color: var(--accent); }
+/* RingLight content only: warm amber leads, the cool white is the spark. */
+.ringlight { --accent: var(--ringlight-warm); }
+.ringlight h2 { color: var(--accent); }
 /* Couch Potato content only: Royal Blue leads, Sunshine Yellow is the spark. */
 .couchpotato { --accent: var(--cp-blue); }
 .couchpotato h2 { color: var(--accent); }
@@ -68,6 +74,7 @@ img { max-width: 100%; height: auto; }
 /* The one exception in the header: the RepCharge link turns red orange when hovered or selected */
 .site-nav a.nav-rc:hover, .site-nav a.nav-rc[aria-current="page"] { color: var(--repcharge-accent); }
 .site-nav a.nav-htf:hover, .site-nav a.nav-htf[aria-current="page"] { color: var(--flow-blue); }
+.site-nav a.nav-rl:hover, .site-nav a.nav-rl[aria-current="page"] { color: var(--ringlight-warm); }
 .site-nav a.nav-cp:hover, .site-nav a.nav-cp[aria-current="page"] { color: var(--cp-blue); }
 
 /* Layout */
@@ -295,11 +302,43 @@ main.holdtheflow summary::marker { color: var(--lil-yellow); }
   .app-docs:not(:has(:target)) .app-doc:first-child { display: block; }
   .legal:not(:has(.app-docs :target)) .app-picker a:first-child,
   .legal:has(#repcharge:target, #repcharge :target) .app-picker a[href="#repcharge"],
-  .legal:has(#holdtheflow:target, #holdtheflow :target) .app-picker a[href="#holdtheflow"] {
+  .legal:has(#holdtheflow:target, #holdtheflow :target) .app-picker a[href="#holdtheflow"],
+  .legal:has(#ringlight:target, #ringlight :target) .app-picker a[href="#ringlight"] {
     background: var(--accent); border-color: var(--accent); color: var(--bg);
   }
 }
 
+/* RingLight page and home box: warm amber leads, the cool white adds the spark.
+   The strips run warm to cool, like the colour slider in the app. */
+main.ringlight .eyebrow,
+main.ringlight .group-title { color: var(--ringlight-cool); }
+main.ringlight .steps li::before { background: var(--ringlight-cool); }
+main.ringlight .privacy-strip span::before { color: var(--ringlight-cool); }
+main.ringlight summary::marker { color: var(--ringlight-cool); }
+main.ringlight .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+main.ringlight .app-hero {
+  padding-bottom: 2.5rem;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--ringlight-warm), var(--ringlight-glow), var(--ringlight-cool)) 1;
+}
+.app-hero .rl-hero { flex: 0 0 260px; text-align: center; }
+.rl-hero-mark { width: min(100%, 220px); height: auto; margin: 0 auto; display: block; filter: drop-shadow(0 0 28px rgba(255, 240, 212, 0.25)); }
+.rl-wordmark { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 800; letter-spacing: 0.01em; margin: 0.75rem 0 0; color: var(--text); white-space: nowrap; }
+.rl-wordmark span { color: var(--ringlight-warm); }
+.rl-panel {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem;
+  margin-top: 1.5rem; padding: 2rem;
+  border: 1px solid var(--border); border-radius: 14px;
+  background:
+    linear-gradient(90deg, var(--ringlight-warm), var(--ringlight-glow), var(--ringlight-cool)) top / 100% 3px no-repeat,
+    var(--surface);
+}
+.rl-panel .rc-body { flex: 1 1 280px; }
+.rl-panel .rl-mark { width: 120px; height: auto; margin: 0 50px; }
+.rl-panel h2 { margin: 0.25rem 0 0.25rem; font-size: 1.5rem; }
+.rl-panel p { margin: 0 0 1.25rem; color: var(--muted); font-size: 1.1rem; }
+.rl-panel .badge { color: var(--ringlight-cool); border-color: var(--ringlight-cool); }
+@media (max-width: 600px) { .rl-panel { padding: 1.5rem; } .rl-panel .rl-mark { margin: 0; width: 96px; } }
 /* Couch Potato page and home box: Royal Blue leads, Sunshine Yellow adds the
    spark, and cards sit on the app's night mode navy. It is a personal project,
    so it has no support, privacy or terms panels. */
