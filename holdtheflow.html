@@ -15,30 +15,41 @@
 <body>
   <header class="site-header">
     <div class="inner">
+      <button class="menu-button" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
       <a class="brand" href="index.html" aria-label="Liquid Impulse Labs home">
         <img src="assets/logo-mark.png" alt="" width="34" height="34">
         <span class="brand-name"><strong>LIQUID IMPULSE</strong><span>LABS</span></span>
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <details class="site-menu">
-          <summary aria-label="Menu"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
-          <div class="menu-panel">
-            <p class="menu-heading" id="menu-apps">Apps</p>
-            <ul class="menu-apps" aria-labelledby="menu-apps">
-              <li><a href="repcharge.html" class="nav-rc"><img src="assets/repcharge-favicon-64.png" alt="" width="32" height="32"><span>RepCharge<small>Strength training for iPhone</small></span></a></li>
-              <li><a href="holdtheflow.html" class="nav-htf" aria-current="page"><img src="assets/holdtheflow-favicon-64.png" alt="" width="32" height="32"><span>Hold the Flow<small>A game for iOS, in development</small></span></a></li>
-              <li><a href="ringlight.html" class="nav-rl"><img src="assets/ringlight-favicon-64.png" alt="" width="32" height="32"><span>RingLight<small>Video call light for Windows</small></span></a></li>
-              <li><a href="couchpotato.html" class="nav-cp"><img src="assets/couchpotato-favicon-64.png" alt="" width="32" height="32"><span>Couch Potato<small>Personal project</small></span></a></li>
-            </ul>
+      <dialog class="drawer" id="site-menu" aria-label="Menu">
+        <div class="drawer-panel">
+          <div class="drawer-head">
+            <a class="brand" href="index.html" aria-label="Liquid Impulse Labs home">
+              <img src="assets/logo-mark.png" alt="" width="34" height="34">
+              <span class="brand-name"><strong>LIQUID IMPULSE</strong><span>LABS</span></span>
+            </a>
+            <button class="drawer-close" type="button" autofocus aria-label="Close menu"><span aria-hidden="true"></span></button>
+          </div>
+          <nav class="site-nav" aria-label="Main">
             <ul class="menu-links">
               <li><a href="index.html">Home</a></li>
+            </ul>
+            <p class="menu-heading" id="menu-apps">Apps</p>
+            <ul class="menu-apps" aria-labelledby="menu-apps">
+              <li><a href="repcharge.html" class="nav-rc"><img src="assets/repcharge-favicon-64.png" alt="" width="36" height="36"><span>RepCharge<small>Strength training for iPhone</small></span></a></li>
+              <li><a href="holdtheflow.html" class="nav-htf" aria-current="page"><img src="assets/holdtheflow-favicon-64.png" alt="" width="36" height="36"><span>Hold the Flow<small>A game for iOS, in development</small></span></a></li>
+              <li><a href="ringlight.html" class="nav-rl"><img src="assets/ringlight-favicon-64.png" alt="" width="36" height="36"><span>RingLight<small>Video call light for Windows</small></span></a></li>
+              <li><a href="couchpotato.html" class="nav-cp"><img src="assets/couchpotato-favicon-64.png" alt="" width="36" height="36"><span>Couch Potato<small>Personal project</small></span></a></li>
+            </ul>
+            <ul class="menu-links menu-info">
               <li><a href="support.html">Support</a></li>
               <li><a href="privacy.html">Privacy</a></li>
               <li><a href="terms.html">Terms</a></li>
             </ul>
-          </div>
-        </details>
-      </nav>
+          </nav>
+        </div>
+      </dialog>
     </div>
   </header>
 

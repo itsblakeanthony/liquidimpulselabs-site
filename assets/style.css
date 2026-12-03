@@ -68,69 +68,74 @@ img { max-width: 100%; height: auto; }
 .brand-name { display: flex; flex-direction: column; line-height: 1.05; }
 .brand-name strong { font-weight: 800; letter-spacing: 0.04em; font-size: 1rem; }
 .brand-name span { color: var(--accent-deep); font-size: 0.7rem; letter-spacing: 0.45em; font-weight: 600; }
-.site-nav { position: relative; }
-
-/* Menu: a hamburger button in the header opens a panel with every app, then
-   Home, Support, Privacy and Terms. It is a details element, so it opens and
-   closes without script; assets/menu.js only adds closing with Escape or a
-   click outside. */
-.site-menu { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
-.site-menu summary {
-  display: flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border-radius: 10px;
-  border: 1px solid var(--border); color: var(--text);
-  cursor: pointer; list-style: none; font-weight: 400;
+/* Menu: a hamburger button at the top left opens a drawer that slides in
+   from the left over a dimmed page, like most sites and apps. The drawer is a
+   native dialog (assets/menu.js opens it), so focus stays inside while it is
+   open, Escape closes it and focus goes back to the button. */
+.site-header .inner { justify-content: flex-start; flex-wrap: nowrap; gap: 0.85rem; }
+.menu-button, .drawer-close {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; margin-left: -10px; padding: 0;
+  background: none; border: 0; border-radius: 10px; color: var(--text); cursor: pointer;
 }
-.site-menu summary::-webkit-details-marker { display: none; }
-.site-menu summary:hover, .site-menu[open] summary { border-color: var(--accent); color: var(--accent); }
-.site-menu summary:focus-visible, .menu-panel a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.menu-icon { position: relative; width: 20px; height: 14px; }
-.menu-icon span {
-  position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px;
-  background: currentColor; transition: transform 0.15s ease, opacity 0.15s ease;
-}
+.menu-button:hover, .drawer-close:hover { background: var(--surface); color: var(--accent); }
+.menu-button:focus-visible, .drawer-close:focus-visible, .drawer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.menu-icon { position: relative; width: 22px; height: 16px; }
+.menu-icon span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; }
 .menu-icon span:nth-child(1) { top: 0; }
-.menu-icon span:nth-child(2) { top: 6px; }
-.menu-icon span:nth-child(3) { top: 12px; }
-/* Open, the three lines turn into a cross */
-.site-menu[open] .menu-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.site-menu[open] .menu-icon span:nth-child(2) { opacity: 0; }
-.site-menu[open] .menu-icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.menu-panel {
-  position: absolute; z-index: 10; top: calc(100% + 0.6rem); right: 0;
-  width: 19rem; padding: 0.4rem;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+.menu-icon span:nth-child(2) { top: 7px; }
+.menu-icon span:nth-child(3) { top: 14px; }
+.drawer-close { margin: 0 -10px 0 0; }
+.drawer-close span { position: relative; width: 20px; height: 20px; }
+.drawer-close span::before, .drawer-close span::after {
+  content: ""; position: absolute; left: 0; top: 9px; width: 100%; height: 2px;
+  border-radius: 2px; background: currentColor; transform: rotate(45deg);
 }
-.menu-panel ul { margin: 0; padding: 0; list-style: none; }
+.drawer-close span::after { transform: rotate(-45deg); }
+
+.drawer {
+  position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0;
+  width: min(20rem, 86vw); max-width: none; height: 100%; max-height: none;
+  border: 0; background: none; color: var(--text); overflow: visible;
+}
+.drawer::backdrop { background: rgba(0, 0, 0, 0); transition: background 0.25s ease; }
+.drawer.is-open::backdrop { background: rgba(0, 0, 0, 0.6); }
+.drawer-panel {
+  height: 100%; overflow-y: auto; padding: 0.9rem 1rem 2rem;
+  background: var(--surface); border-right: 1px solid var(--border);
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.5);
+  transform: translateX(-100%); transition: transform 0.25s ease;
+}
+.drawer.is-open .drawer-panel { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel, .drawer::backdrop { transition: none; }
+}
+.drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.drawer ul { margin: 0; padding: 0; list-style: none; }
+.drawer a {
+  display: flex; align-items: center; gap: 0.85rem;
+  padding: 0.7rem 0.75rem; border-radius: 10px;
+  color: var(--text); text-decoration: none; line-height: 1.25; font-size: 1.05rem;
+}
+.drawer .brand { padding: 0; }
+.drawer .brand:hover { background: none; }
 .menu-heading {
-  margin: 0.35rem 0.65rem 0.25rem; color: var(--muted);
+  margin: 1.1rem 0.75rem 0.35rem; color: var(--muted);
   font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
 }
-.menu-links { margin-top: 0.4rem !important; padding-top: 0.4rem !important; border-top: 1px solid var(--border); }
-.menu-panel a {
-  display: flex; align-items: center; gap: 0.75rem;
-  padding: 0.55rem 0.65rem; border-radius: 8px;
-  color: var(--text); text-decoration: none; line-height: 1.25;
-}
+.menu-info { margin-top: 0.9rem !important; padding-top: 0.9rem !important; border-top: 1px solid var(--border); }
+.menu-info a { color: var(--muted); font-size: 0.98rem; }
 .menu-apps a { font-weight: 600; }
-.menu-apps img { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+.menu-apps img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
 .menu-apps span { display: flex; flex-direction: column; }
-.menu-apps small { color: var(--muted); font-weight: 400; font-size: 0.8rem; }
-.menu-panel a:hover, .menu-panel a[aria-current="page"] { background: var(--border); }
+.menu-apps small { color: var(--muted); font-weight: 400; font-size: 0.82rem; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { background: var(--border); color: var(--text); }
 .menu-links a[aria-current="page"] { color: var(--accent); }
 /* Each app's name takes its own colour when hovered or when it is the page you are on */
 .menu-apps a.nav-rc:hover, .menu-apps a.nav-rc[aria-current="page"] { color: var(--repcharge-accent); }
 .menu-apps a.nav-htf:hover, .menu-apps a.nav-htf[aria-current="page"] { color: var(--flow-blue); }
 .menu-apps a.nav-rl:hover, .menu-apps a.nav-rl[aria-current="page"] { color: var(--ringlight-warm); }
 .menu-apps a.nav-cp:hover, .menu-apps a.nav-cp[aria-current="page"] { color: var(--cp-blue); }
-@media (max-width: 600px) {
-  /* On phones the panel spans the width of the screen, just under the header */
-  .site-nav { position: static; }
-  .site-header .inner { position: relative; flex-wrap: nowrap; }
-  .menu-panel { left: 1rem; right: 1rem; width: auto; top: calc(100% - 0.2rem); }
-  .menu-panel a { padding: 0.7rem 0.75rem; }
-}
 
 /* Layout */
 main { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
