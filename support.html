@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=2">
   <link rel="apple-touch-icon" href="assets/app-icon.png">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/menu.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -20,10 +21,15 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="index.html">Home</a>
-        <a href="repcharge.html" class="nav-rc">RepCharge</a>
-        <a href="holdtheflow.html" class="nav-htf">Hold the Flow</a>
-        <a href="ringlight.html" class="nav-rl">RingLight</a>
-        <a href="couchpotato.html" class="nav-cp">Couch Potato</a>
+        <details class="apps-menu">
+          <summary>Apps</summary>
+          <ul class="apps-list">
+            <li><a href="repcharge.html" class="nav-rc"><img src="assets/repcharge-favicon-64.png" alt="" width="32" height="32"><span>RepCharge<small>Strength training for iPhone</small></span></a></li>
+            <li><a href="holdtheflow.html" class="nav-htf"><img src="assets/holdtheflow-favicon-64.png" alt="" width="32" height="32"><span>Hold the Flow<small>A game for iOS, in development</small></span></a></li>
+            <li><a href="ringlight.html" class="nav-rl"><img src="assets/ringlight-favicon-64.png" alt="" width="32" height="32"><span>RingLight<small>Video call light for Windows</small></span></a></li>
+            <li><a href="couchpotato.html" class="nav-cp"><img src="assets/couchpotato-favicon-64.png" alt="" width="32" height="32"><span>Couch Potato<small>Personal project</small></span></a></li>
+          </ul>
+        </details>
         <a href="support.html" aria-current="page">Support</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>

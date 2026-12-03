@@ -68,14 +68,56 @@ img { max-width: 100%; height: auto; }
 .brand-name { display: flex; flex-direction: column; line-height: 1.05; }
 .brand-name strong { font-weight: 800; letter-spacing: 0.04em; font-size: 1rem; }
 .brand-name span { color: var(--accent-deep); font-size: 0.7rem; letter-spacing: 0.45em; font-weight: 600; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-.site-nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
-.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); }
-/* The one exception in the header: the RepCharge link turns red orange when hovered or selected */
-.site-nav a.nav-rc:hover, .site-nav a.nav-rc[aria-current="page"] { color: var(--repcharge-accent); }
-.site-nav a.nav-htf:hover, .site-nav a.nav-htf[aria-current="page"] { color: var(--flow-blue); }
-.site-nav a.nav-rl:hover, .site-nav a.nav-rl[aria-current="page"] { color: var(--ringlight-warm); }
-.site-nav a.nav-cp:hover, .site-nav a.nav-cp[aria-current="page"] { color: var(--cp-blue); }
+.site-nav { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+.site-nav a, .apps-menu summary { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.site-nav a:hover, .site-nav a[aria-current="page"],
+.apps-menu summary:hover, .apps-menu summary.is-current, .apps-menu[open] summary { color: var(--accent); }
+
+/* Apps menu: one "Apps" button in the header opens a list of every app.
+   It is a details element, so it opens and closes without script; assets/menu.js
+   only adds closing with Escape or a click outside. */
+.apps-menu { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+.apps-menu summary {
+  font-weight: 400;
+  display: flex; align-items: center; gap: 0.35rem;
+  cursor: pointer; list-style: none; user-select: none;
+  padding: 0.2rem 0; border-radius: 6px;
+}
+.apps-menu summary::-webkit-details-marker { display: none; }
+.apps-menu summary::after {
+  content: ""; width: 0.45em; height: 0.45em; margin-top: -0.2em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg); transition: transform 0.15s ease;
+}
+.apps-menu[open] summary::after { transform: rotate(-135deg); margin-top: 0.2em; }
+.apps-menu summary:focus-visible, .apps-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.apps-list {
+  position: absolute; z-index: 10; top: calc(100% + 0.6rem); left: 0;
+  width: 19rem; margin: 0; padding: 0.4rem; list-style: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+.site-nav .apps-list a {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.55rem 0.65rem; border-radius: 8px;
+  color: var(--text); font-weight: 600; line-height: 1.25;
+}
+.apps-list img { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+.apps-list span { display: flex; flex-direction: column; }
+.apps-list small { color: var(--muted); font-weight: 400; font-size: 0.8rem; }
+.site-nav .apps-list a:hover, .site-nav .apps-list a:focus-visible, .site-nav .apps-list a[aria-current="page"] { background: var(--border); }
+/* Each app's name takes its own colour when hovered or when it is the page you are on */
+.site-nav .apps-list a.nav-rc:hover, .site-nav .apps-list a.nav-rc[aria-current="page"] { color: var(--repcharge-accent); }
+.site-nav .apps-list a.nav-htf:hover, .site-nav .apps-list a.nav-htf[aria-current="page"] { color: var(--flow-blue); }
+.site-nav .apps-list a.nav-rl:hover, .site-nav .apps-list a.nav-rl[aria-current="page"] { color: var(--ringlight-warm); }
+.site-nav .apps-list a.nav-cp:hover, .site-nav .apps-list a.nav-cp[aria-current="page"] { color: var(--cp-blue); }
+@media (max-width: 600px) {
+  /* On phones the list spans the width of the screen, just under the header */
+  .site-nav { position: static; gap: 0.25rem 0.9rem; }
+  .site-header .inner { position: relative; }
+  .apps-list { left: 1rem; right: 1rem; width: auto; top: calc(100% - 0.2rem); }
+  .site-nav .apps-list a { padding: 0.7rem 0.75rem; }
+}
 
 /* Layout */
 main { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
