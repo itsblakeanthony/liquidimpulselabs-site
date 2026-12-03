@@ -11,6 +11,14 @@
   --repcharge-accent: #FE3D23;
   --repcharge-bolt: #FFC933;  /* the bolt yellow, sampled from the two tone RepCharge logo */
   --flow-blue: #3DA5FF;  /* Hold the Flow: water and electricity blue, paired with the company yellow */
+  /* Couch Potato, from its brand board: Royal Blue leads, Sunshine Yellow is the spark,
+     and the app's night mode navy fills its cards so it reads apart from Hold the Flow. */
+  --cp-blue: #3B99FC;
+  --cp-yellow: #FFC933;
+  --cp-navy: #0B2D6B;
+  --cp-cream: #FFF7E1;
+  --cp-surface: #12264A;
+  --cp-line: #22396B;
 }
 
 /* RepCharge content only. Inside this scope the accent becomes the RepCharge
@@ -20,6 +28,9 @@
 /* Hold the Flow content only: blue leads, the company yellow is the spark. */
 .holdtheflow { --accent: var(--flow-blue); }
 .holdtheflow h2 { color: var(--accent); }
+/* Couch Potato content only: Royal Blue leads, Sunshine Yellow is the spark. */
+.couchpotato { --accent: var(--cp-blue); }
+.couchpotato h2 { color: var(--accent); }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -57,6 +68,7 @@ img { max-width: 100%; height: auto; }
 /* The one exception in the header: the RepCharge link turns red orange when hovered or selected */
 .site-nav a.nav-rc:hover, .site-nav a.nav-rc[aria-current="page"] { color: var(--repcharge-accent); }
 .site-nav a.nav-htf:hover, .site-nav a.nav-htf[aria-current="page"] { color: var(--flow-blue); }
+.site-nav a.nav-cp:hover, .site-nav a.nav-cp[aria-current="page"] { color: var(--cp-blue); }
 
 /* Layout */
 main { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
@@ -287,3 +299,44 @@ main.holdtheflow summary::marker { color: var(--lil-yellow); }
     background: var(--accent); border-color: var(--accent); color: var(--bg);
   }
 }
+
+/* Couch Potato page and home box: Royal Blue leads, Sunshine Yellow adds the
+   spark, and cards sit on the app's night mode navy. It is a personal project,
+   so it has no support, privacy or terms panels. */
+main.couchpotato .eyebrow,
+main.couchpotato .group-title { color: var(--cp-yellow); }
+main.couchpotato .steps li::before { background: var(--cp-yellow); }
+main.couchpotato .grid .panel,
+main.couchpotato .steps li { background: var(--cp-surface); border-color: var(--cp-line); }
+main.couchpotato .grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+main.couchpotato .app-hero {
+  padding-bottom: 2.5rem;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--cp-blue), var(--cp-yellow)) 1;
+}
+.app-hero .cp-hero { flex: 0 0 260px; text-align: center; }
+.cp-hero-mark { width: min(100%, 220px); height: auto; margin: 0 auto; display: block; }
+.cp-wordmark { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 800; letter-spacing: 0.01em; margin: 0.75rem 0 0; color: var(--cp-cream); white-space: nowrap; }
+.cp-wordmark span { color: var(--cp-blue); }
+/* The sleepy potato card, as at the foot of the app's Settings */
+.cp-rest {
+  margin-top: 2.5rem; padding: 1.5rem 1.5rem 1.25rem;
+  background: var(--cp-cream); border-radius: 14px; text-align: center;
+}
+.cp-rest img { width: 160px; height: auto; display: block; margin: 0 auto; }
+.cp-rest p { margin: 0.5rem 0 0; color: var(--cp-navy); font-weight: 700; }
+
+.cp-panel {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem;
+  margin-top: 1.5rem; padding: 2rem;
+  border: 1px solid var(--cp-line); border-radius: 14px;
+  background:
+    linear-gradient(90deg, var(--cp-blue), var(--cp-yellow)) top / 100% 3px no-repeat,
+    var(--cp-surface);
+}
+.cp-panel .rc-body { flex: 1 1 280px; }
+.cp-panel .cp-mark { width: 120px; height: auto; margin: 0 50px; }
+.cp-panel h2 { margin: 0.25rem 0 0.25rem; font-size: 1.5rem; }
+.cp-panel p { margin: 0 0 1.25rem; color: var(--muted); font-size: 1.1rem; }
+.cp-panel .badge { color: var(--cp-yellow); border-color: var(--cp-yellow); }
+@media (max-width: 600px) { .cp-panel { padding: 1.5rem; } .cp-panel .cp-mark { margin: 0; width: 96px; } }
