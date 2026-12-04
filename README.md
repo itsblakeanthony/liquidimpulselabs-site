@@ -17,21 +17,20 @@ Plain HTML and CSS only: no frameworks, no build step, no tracking scripts
 | `support.html`      | Support, with a panel for each app                 |
 | `privacy.html`      | Privacy policy, with a panel for each app          |
 | `terms.html`        | Terms of use, with a panel for each app            |
-| `assets/style.css`  | Shared styles. Each accent colour is set at the top |
+| `assets/tokens.css` | The design kit's values: every colour, size and space, night and day |
+| `assets/style.css`  | The kit parts, built only from the tokens          |
+| `DESIGN.md`         | The design kit: colours, sizes, parts, rules, decision log, lessons |
+| `ARCHITECTURE.md`   | How the site is built and why                      |
+| `KIT-INDEX.md`      | Generated: every kit part and where it is used     |
+| `scripts/check-kit.mjs` | The kit check (runs on every push)             |
 | `assets/*`          | Company logo and icons, and each app's logos and icons |
 | `CNAME`             | Custom domain for GitHub Pages                     |
 
-Colours: anything Liquid Impulse Labs is yellow (`--lil-yellow`), including
-the header, footer, home page and the page itself on support, privacy and
-terms. RepCharge content is red orange (`--repcharge-accent`), inside elements
-with the `repcharge` class. Hold the Flow content is blue (`--flow-blue`),
-inside elements with the `holdtheflow` class. RingLight content is warm amber
-(`--ringlight-warm`, with `--ringlight-cool` as the spark), inside elements with
-the `ringlight` class. Couch Potato content is Royal Blue (`--cp-blue`) with
-Sunshine Yellow, on navy cards, inside elements with the `couchpotato` class.
-That covers the app pages, the
-app boxes on the home page, the app nav links, and each app's button and
-panel on support, privacy and terms.
+Design: every page is built from the one design kit in `DESIGN.md`. Company
+pages use Liquid Impulse Labs yellow; each app's page, Home box and panels take
+only that app's colours, through its class (`repcharge`, `holdtheflow`,
+`ringlight`, `couchpotato`). Change a value in `assets/tokens.css`, never in a
+page. Run `node scripts/check-kit.mjs` before pushing; it also runs on GitHub.
 
 Support, privacy and terms: one page each, with an app selector. Each app's
 complete document is a panel, and a link opens it directly, for example
