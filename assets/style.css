@@ -133,7 +133,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .menu-apps a[aria-current="page"] span { color: var(--page-brand-text); }
 .menu-apps a[aria-current="page"] small { color: var(--color-muted); }
 .menu-info { margin-top: var(--space-4) !important; padding-top: var(--space-4) !important; border-top: var(--line) solid var(--color-line); }
-.menu-info a { color: var(--color-muted); }
+/* Support, Privacy and Terms: expandable rows (the menu size) that open a list of apps */
+.menu-group { border: 0; }
+.menu-group > summary {
+  min-height: var(--control); padding: var(--space-2) var(--space-3); border-radius: var(--radius-m);
+  font-size: var(--text-body); font-weight: 400; color: var(--color-muted);
+}
+.menu-group > summary:hover { background: var(--color-raised); }
+.menu-group > summary:active { background: var(--color-pressed); }
+.menu-group[open] > summary { color: var(--color-text); font-weight: 600; }
+.drawer .menu-group ul { padding-left: var(--space-4); }
+.menu-group > :last-child { margin-bottom: var(--space-2); }
+.menu-group img { width: var(--icon-xs); height: var(--icon-xs); border-radius: var(--radius-s); flex: none; }
 
 /* ---------- Page ---------- */
 main { max-width: var(--page-width); margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-8); }
@@ -245,9 +256,12 @@ h2 + .group-title { margin-top: var(--space-4); }
 }
 .privacy-strip span::before { content: "✓ "; color: var(--page-spark); }
 
-/* Expandable row: a question on an app page, or a section on Privacy and Terms */
+/* Expandable row: one part everywhere (a question on an app page, a section of a
+   privacy policy or terms, Support, Privacy and Terms in the menu). The › turns
+   to point down when it opens. */
 details { border-bottom: var(--line) solid var(--color-line); }
 h2 + details, :not(details) + details { border-top: var(--line) solid var(--color-line); }
+.menu-group, .menu-group + .menu-group { border: 0; }
 summary {
   list-style: none; cursor: pointer;
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
@@ -255,9 +269,13 @@ summary {
   font-size: var(--text-lead); font-weight: 700; line-height: var(--leading-tight);
 }
 summary::-webkit-details-marker { display: none; }
-summary h2 { margin: 0; font-size: var(--text-lead); }
-summary::after { content: "+"; flex: none; color: var(--page-spark); font-size: var(--text-h2); line-height: 1; }
-details[open] > summary::after { content: "−"; }
+summary h2, .legal summary h2 { margin: 0; font-size: var(--text-lead); } /* the row's title sits centred, with no heading gap above it */
+summary::after {
+  content: "›"; flex: none; color: var(--color-muted); font-size: var(--text-h2); font-weight: 400; line-height: 1;
+  transition: transform var(--motion) var(--ease);
+}
+details[open] > summary::after { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { summary::after { transition: none; } }
 details > :last-child { margin-bottom: var(--space-5); }
 details p { color: var(--color-muted); }
 .legal details p, .legal details li { color: var(--color-text); }
@@ -275,32 +293,6 @@ details p { color: var(--color-muted); }
 .legal h1 + .meta { margin-top: 0; }
 .legal h2 { margin: var(--space-6) 0 var(--space-3); }
 .legal h3 { font-size: var(--text-lead); }
-
-/* App picker pills: choose an app. 44 high. */
-.app-picker { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0 var(--space-2); }
-.app-picker a {
-  display: inline-flex; align-items: center; min-height: var(--control);
-  padding: 0 var(--space-4); border: var(--line) solid var(--color-line); border-radius: var(--radius-pill);
-  color: var(--color-text); font-weight: 600; text-decoration: none;
-}
-.app-picker a:hover { background: var(--color-raised); }
-.app-picker a:active { background: var(--color-pressed); }
-.app-doc { scroll-margin-top: var(--space-8); }
-.app-doc + .app-doc { margin-top: var(--space-7); padding-top: var(--space-6); border-top: var(--strip) solid var(--page-brand); }
-.app-doc > .meta:first-child { margin-top: var(--space-5); }
-/* The chosen app's panel shows; with no choice, the first. Browsers without :has() show every panel. */
-@supports selector(:has(a)) {
-  .app-doc { display: none; }
-  .app-doc + .app-doc { margin-top: 0; padding-top: 0; border-top: 0; }
-  .app-doc:target, .app-doc:has(:target),
-  .app-docs:not(:has(:target)) .app-doc:first-child { display: block; }
-  .legal:not(:has(.app-docs :target)) .app-picker a:first-child,
-  .legal:has(#repcharge:target, #repcharge :target) .app-picker a[href="#repcharge"],
-  .legal:has(#holdtheflow:target, #holdtheflow :target) .app-picker a[href="#holdtheflow"],
-  .legal:has(#ringlight:target, #ringlight :target) .app-picker a[href="#ringlight"] {
-    background: var(--page-action); border-color: var(--page-action); color: var(--page-on-action);
-  }
-}
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: var(--line) solid var(--color-line); color: var(--color-muted); font-size: var(--text-small); }
