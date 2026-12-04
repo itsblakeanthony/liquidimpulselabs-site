@@ -49,6 +49,13 @@ The drawer is a native `dialog`, opened by `assets/menu.js`. To add an app, add
 a line to the drawer on every page, and mark the page you are on with
 `aria-current="page"`.
 
+## Before an app goes on the App Store
+
+Add the company postal address back to the privacy and terms panels. It was
+taken out while nothing is published; each spot is marked with an HTML comment
+that says "Postal address removed". The RepCharge and Hold the Flow terms also
+need it after "Liquid Impulse Labs ("we", "us")" in their first paragraph.
+
 ## Publishing
 
 Repository, then Settings, then Pages: deploy from a branch, choose the branch

@@ -161,14 +161,15 @@ Calf raise 3 x 12 to 15</code></pre>
     </section>
     <section class="app-doc ringlight" id="ringlight" aria-label="RingLight">
       <p class="meta"><strong>RingLight, by Liquid Impulse Labs</strong></p>
-      <p>RingLight is an early version. We will add to this page as it develops.</p>
+      <p>RingLight is an early version. The script version is tested on Windows 11. The .exe version is built from the same code, but has not yet been tested on its own. We will add to this page as it develops.</p>
       <h2>Contact support</h2>
       <p>Email <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a>. To help us help you sooner, tell us your Windows version, how many screens you use and what happened. If you can, attach the report from <code>RingLight.exe -Status</code> and the error log (see below).</p>
       <h2>Getting started</h2>
       <ul>
         <li>Download RingLight from <a href="https://github.com/itsblakeanthony/ringlight">GitHub</a>. If it came as a ZIP, extract the whole ZIP first.</li>
         <li>Double-click <code>build.cmd</code>. It uses the C# compiler that is part of Windows, so there is nothing to install, and it makes <code>RingLight.exe</code> next to it. That one file is the whole program.</li>
-        <li>Windows may ask whether to run <code>build.cmd</code> or <code>RingLight.exe</code>, because they came from the internet and are not signed. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        <li>Double-click <code>RingLight.exe</code> to start it. A soft white ring appears around your main screen.</li>
+        <li>Windows may warn before running <code>build.cmd</code>, because it came from the internet, or a <code>RingLight.exe</code> copied from another PC, because it is not signed. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
         <li>If your PC blocks unsigned programs, as many work PCs do, use the script version on the <code>cmd</code> branch. It is the same program.</li>
       </ul>
       <h2>Using RingLight</h2>
@@ -181,9 +182,9 @@ Calf raise 3 x 12 to 15</code></pre>
       </ul>
       <h2>Troubleshooting</h2>
       <ul>
-        <li><strong>See what RingLight is doing:</strong> in a Command Prompt or PowerShell window opened in its folder, run <code>.\RingLight.exe -Status</code>. It shows the mode, the schedule, sunset times and the camera state.</li>
+        <li><strong>See what RingLight is doing:</strong> with RingLight running, open a Command Prompt or PowerShell window in its folder and run <code>.\RingLight.exe -Status</code> (script version: <code>powershell -NoProfile -ExecutionPolicy Bypass -File .\RingLight.ps1 -Status</code>). It shows what RingLight is doing and why, and saves the report as <code>%APPDATA%\RingLight\status.txt</code>.</li>
         <li><strong>Errors:</strong> any errors are written to <code>%APPDATA%\RingLight\error.log</code>.</li>
-        <li><strong>Automatic mode is not offered:</strong> it needs Windows to report which cameras are in use. On a PC whose Windows does not, RingLight says so and stays in manual mode.</li>
+        <li><strong>Automatically says unavailable:</strong> it needs Windows to report which cameras are in use. On a PC that does not, RingLight stays in manual mode. Click it to try again.</li>
         <li><strong>In low light is not offered:</strong> it needs a PC with an ambient light sensor.</li>
         <li><strong>Boost screen brightness does nothing:</strong> it works only on screens that accept brightness commands from the PC.</li>
         <li><strong>Building again:</strong> quit RingLight first. Windows will not replace a program that is running.</li>
