@@ -16,7 +16,7 @@ Every kit part, and the pages that use it (count on the page). The header, menu 
 | Main button | ringlight.html (1) |
 | Second button | not used yet |
 | Cancel | not used yet |
-| Link | holdtheflow-privacy.html (18), holdtheflow-support.html (8), holdtheflow-terms.html (9), repcharge-privacy.html (17), repcharge-support.html (7), repcharge-terms.html (7), repcharge.html (1), ringlight-privacy.html (5), ringlight-support.html (7), ringlight-terms.html (5), ringlight.html (2) |
+| Link | holdtheflow-privacy.html (18), holdtheflow-support.html (8), holdtheflow-terms.html (9), repcharge-privacy.html (17), repcharge-support.html (7), repcharge-terms.html (7), repcharge.html (1), ringlight-privacy.html (4), ringlight-support.html (4), ringlight-terms.html (4), ringlight.html (2) |
 | Badge | index.html (4) |
 | Panel | couchpotato.html (15), holdtheflow.html (14), repcharge.html (18), ringlight.html (9) |
 | App box (Home) | index.html (4), privacy.html (3), support.html (3), terms.html (3) |
