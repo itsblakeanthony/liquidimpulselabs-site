@@ -3,7 +3,10 @@
 // Fails if any page shows a colour, text size, space, corner or border that
 // is not a design token in assets/tokens.css, if text is harder to read than
 // Apple's contrast minimum, if a tappable part is under 44 high, if the
-// header, menu or footer differ between pages, if the menu stops behaving, or
+// header, menu or footer differ between pages, if the menu stops behaving, if an
+// expandable row is not the one shared part, if an old Support, Privacy or Terms
+// link no longer reaches its app's page, if one kit part is spaced differently on
+// two pages, or
 // if any page, state or element was never measured.
 // It also writes KIT-INDEX.md: every kit part and where it is used.
 //
@@ -62,8 +65,8 @@ const PARTS = [
   ['App hero', '.app-hero'],
   ['Step card', '.steps li'],
   ['Tick strip', '.privacy-strip'],
-  ['Expandable row', 'details'],
-  ['App picker pill', '.app-picker a'],
+  ['Expandable row', 'details:not(.menu-group)'],
+  ['Expandable row, menu size (Support, Privacy, Terms)', '.menu-group'],
   ['Note', '.note'],
   ['Small print row', '.app-details'],
   ['Code block', 'pre'],
@@ -75,7 +78,6 @@ const PARTS = [
 const WIDTHS = [['phone', 390], ['desktop', 1280]];
 const THEMES = [['night', 'dark'], ['day', 'light']];
 const CONTRAST = [['standard', 'no-preference'], ['more contrast', 'more']];
-const LEGAL = new Set(['support.html', 'privacy.html', 'terms.html']);
 
 // Runs in the page: the allowed values, read from the tokens as the browser resolves them.
 function readKit() {
@@ -165,7 +167,7 @@ function measure({ kit, parts }) {
     if (el.matches('.app-hero') && !/gradient/.test(s.borderImageSource)) bad('brand strip', 'missing');
     if (el.matches('.app-box') && !/gradient/.test(s.backgroundImage)) bad('brand strip', 'missing');
     // Tappable parts are at least 44 high
-    if (el.matches('.button, button, summary, .site-nav a, .app-picker a, .footer-links a, .app-box')) {
+    if (el.matches('.button, button, summary, .site-nav a, .footer-links a, .app-box')) {
       if (el.getBoundingClientRect().height < 43.5) bad('tap target height', Math.round(el.getBoundingClientRect().height) + 'px');
     }
     // Text contrast: 4.5 to 1, or 3 to 1 for large text
@@ -198,6 +200,7 @@ const seen = new Map();   // page -> Set of measured element ids
 const totals = new Map(); // page -> element count
 const index = {};         // part -> page -> count
 let states = 0;
+const spacing = {};       // part -> inside position -> value -> first page seen
 
 for (const page of pages) {
   seen.set(page, new Set());
@@ -209,7 +212,7 @@ for (const page of pages) {
     await p.goto(base + page);
     const kit = await p.evaluate(readKit);
     totals.set(page, await p.evaluate(() => document.body.querySelectorAll('*:not(script):not(br):not(style)').length));
-    const hashes = LEGAL.has(page) ? await p.$$eval('.app-picker a', (as) => as.map((a) => a.getAttribute('href'))) : [''];
+    const hashes = [''];
     for (const hash of hashes) for (const menu of ['closed', 'open']) {
       await p.goto('about:blank');
       await p.goto(base + page + hash);
@@ -218,9 +221,61 @@ for (const page of pages) {
       const label = `${page}${hash} (${wName}, ${tName}, ${cName}, menu ${menu})`;
       const r = await p.evaluate(measure, { kit, parts: PARTS });
       r.problems.forEach((x) => fail(`${label}: ${x}`));
+      // One expandable row: every summary ends in the same › and nothing else draws a + or −
+      const rows = await p.evaluate(() => {
+        const bad = [];
+        document.querySelectorAll('summary').forEach((el) => {
+          if (getComputedStyle(el, '::after').content !== '"›"') bad.push(`expandable row "${el.textContent.trim().slice(0, 40)}" does not use the shared › arrow`);
+        });
+        document.querySelectorAll('body *').forEach((el) => {
+          for (const pe of ['::before', '::after']) {
+            const c = getComputedStyle(el, pe).content;
+            if (/^"[+−-]"$/.test(c)) bad.push(`<${el.tagName.toLowerCase()} class="${el.className}"> draws its own ${c} toggle: use the expandable row`);
+          }
+        });
+        return bad;
+      });
+      rows.forEach((x) => fail(`${label}: ${x}`));
       r.ids.forEach((id) => seen.get(page).add(id));
       states++;
       if (wName === 'desktop' && tName === 'night' && cName === 'standard' && menu === 'closed') {
+        // Same part, same spacing on every page: a page's own rules must never reach inside a part
+        const sig = await p.evaluate((parts) => {
+          const out = {}, bad = [];
+          const step = (el) => el.tagName.toLowerCase() + (el.classList.length ? '.' + [...el.classList].sort().join('.') : '') + (el.previousElementSibling ? '' : ':first') + (el.nextElementSibling ? '' : ':last');
+          for (const [name, sel] of parts) {
+            for (const part of document.querySelectorAll(sel)) {
+              if (part.closest('dialog')) continue;
+              const ps = getComputedStyle(part);
+              const add = (key, v) => { (out[name] = out[name] || {})[key] = v; };
+              add('(the part itself) padding', ps.padding);
+              part.querySelectorAll('*').forEach((el) => {
+                if (el.closest('dialog') !== part.closest('dialog')) return;
+                const cs = getComputedStyle(el);
+                if (cs.display === 'none') return;
+                let path = [], n = el;
+                while (n && n !== part) { path.unshift(step(n)); n = n.parentElement; }
+                const key = path.join(' > ');
+                add(key + ' margin', cs.margin);
+                add(key + ' padding', cs.padding);
+                add(key + ' text size', cs.fontSize);
+                // Nothing inside a part pushes itself down from the part's top edge
+                if (!el.previousElementSibling && parseFloat(cs.marginTop) > 0 && cs.display !== 'inline' && cs.position !== 'absolute') {
+                  add(key + ' gap above the first line', `${cs.marginTop} (must be 0)`);
+                  bad.push(`${name}: "${key}" is the first thing in its box but has a ${cs.marginTop} gap above it`);
+                }
+              });
+            }
+          }
+          return { out, bad };
+        }, PARTS).then((r) => { r.bad.forEach((x) => fail(`${page}: ${x}`)); return r.out; });
+        for (const [part, keys] of Object.entries(sig)) for (const [key, v] of Object.entries(keys)) {
+          const seenFor = ((spacing[part] = spacing[part] || {})[key] = spacing[part][key] || {});
+          if (!Object.keys(seenFor).length || seenFor[v]) { seenFor[v] = seenFor[v] || page; continue; }
+          const [otherV, otherPage] = Object.entries(seenFor)[0];
+          fail(`${page}: ${part}: "${key}" is ${v} here but ${otherV} on ${otherPage} (a page rule is reaching inside the part)`);
+          seenFor[v] = page;
+        }
         for (const [part, n] of Object.entries(r.parts)) {
           if (!n) continue;
           index[part] = index[part] || {};
@@ -238,7 +293,7 @@ for (const page of pages) {
 
 // ---------- 4. Header, menu and footer are the same on every page ----------
 const shell = (html, tag) => (html.match(new RegExp(`<${tag}[\\s\\S]*?</${tag}>`)) || [''])[0]
-  .replace(/ aria-current="page"/g, '').replace(/\s+/g, ' ');
+  .replace(/ aria-current="page"/g, '').replace(/(<details class="menu-group") open/g, '$1').replace(/\s+/g, ' ');
 const first = readFileSync(join(root, pages[0]), 'utf8');
 for (const page of pages.slice(1)) {
   const html = readFileSync(join(root, page), 'utf8');
@@ -247,7 +302,27 @@ for (const page of pages.slice(1)) {
   }
 }
 
-// ---------- 5. The menu behaves ----------
+// ---------- 5. Old Support, Privacy and Terms links reach the app's own page ----------
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await ctx.newPage();
+  const moves = [
+    ['privacy.html#repcharge', 'repcharge-privacy.html'],
+    ['support.html#holdtheflow', 'holdtheflow-support.html'],
+    ['terms.html#ringlight', 'ringlight-terms.html'],
+    ['privacy.html#rc-s7', 'repcharge-privacy.html#rc-s7'],
+    ['terms.html#htf-s3', 'holdtheflow-terms.html#htf-s3'],
+  ];
+  for (const [from, to] of moves) {
+    await p.goto('about:blank');
+    await p.goto(base + from);
+    await p.waitForURL((u) => u.href.endsWith(to), { timeout: 3000 }).catch(() => {});
+    if (!p.url().endsWith(to)) fail(`old link ${from} goes to ${p.url().replace(base, '')}, not ${to}`);
+  }
+  await ctx.close();
+}
+
+// ---------- 6. The menu behaves ----------
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const p = await ctx.newPage();
@@ -270,9 +345,9 @@ for (const page of pages.slice(1)) {
 await browser.close();
 server.close();
 
-// ---------- 6. The index ----------
+// ---------- 7. The index ----------
 const lines = ['# Kit index', '', 'Generated by `node scripts/check-kit.mjs`. Do not edit by hand.', '',
-  'Every kit part, and the pages that use it (count on the page; Support, Privacy and Terms are listed for each app chosen). The header, menu and footer are on every page.', '',
+  'Every kit part, and the pages that use it (count on the page). The header, menu and footer are on every page.', '',
   '| Part | Used on |', '| --- | --- |'];
 for (const [part] of PARTS) {
   const used = index[part] ? Object.entries(index[part]).map(([pg, n]) => `${pg} (${n})`).join(', ') : 'not used yet';
@@ -281,7 +356,7 @@ for (const [part] of PARTS) {
 writeFileSync(join(root, 'KIT-INDEX.md'), lines.join('\n') + '\n');
 
 const measured = [...seen.values()].reduce((a, s) => a + s.size, 0);
-console.log(`Measured ${pages.length} pages in ${states} states (${WIDTHS.length} widths x ${THEMES.length} themes x ${CONTRAST.length} contrast settings x menu closed and open, and each app on Support, Privacy and Terms): ${measured} elements.`);
+console.log(`Measured ${pages.length} pages in ${states} states (${WIDTHS.length} widths x ${THEMES.length} themes x ${CONTRAST.length} contrast settings x menu closed and open): ${measured} elements.`);
 if (problems.length) {
   const unique = [...new Set(problems)];
   console.log(`\nKit check FAILED: ${unique.length} problems\n`);

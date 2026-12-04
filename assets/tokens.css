@@ -77,6 +77,7 @@
   --line: 1px;           /* borders and dividers */
   --focus: 2px;          /* the keyboard focus ring */
   --strip: 3px;          /* the brand strip on app boxes and heroes, and the "you are here" bar */
+  --icon-xs: 1.5rem;     /* 24: app icons in the menu's Support, Privacy and Terms lists */
   --icon-s: 2.25rem;     /* 36: app icons in menu rows */
   --icon-m: 4rem;        /* 64: app icons in Home boxes on phones */
   --icon-l: 6rem;        /* 96: app icons in Home boxes on wide screens, the Home logo */
