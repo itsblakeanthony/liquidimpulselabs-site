@@ -1,0 +1,182 @@
+/* Liquid Impulse Labs website kit: the design tokens.
+   Every colour, text size, space, corner and control size the site uses is
+   named here and nowhere else. style.css only ever uses these names, and
+   scripts/check-kit.mjs fails if a page shows any value that is not here.
+   See DESIGN.md for what each one is for.
+
+   Night is the default. Day follows the device's light setting, and the
+   higher-contrast values follow its Increase Contrast setting. */
+
+:root {
+  color-scheme: dark light;
+
+  /* Liquid Impulse Labs colours. Each has one job. */
+  --color-bg: #0E0E10;        /* the page */
+  --color-surface: #17171A;   /* panels, cards, the menu drawer */
+  --color-raised: #222226;    /* hover, and the row for the page you are on */
+  --color-pressed: #2F2F35;   /* a button or row while it is pressed */
+  --color-line: #2A2A2F;      /* borders and dividers */
+  --color-text: #F2F2F0;      /* text, and the keyboard focus ring */
+  --color-muted: #A3A3A8;     /* secondary text */
+  --color-scrim: rgba(0, 0, 0, 0.6);    /* dims the page behind the menu drawer */
+  --color-shadow: rgba(0, 0, 0, 0.5);   /* the menu drawer's shadow */
+  --color-lil: #FFC933;       /* Liquid Impulse Labs yellow: the logo, and the main button on company pages */
+  --color-lil-text: #FFC933;  /* Liquid Impulse Labs yellow as words: LABS in the logo, links on company pages */
+  --color-on-fill: #0E0E10;   /* words on a yellow or other bright fill */
+
+  /* App colours, from each app's own kit. The website takes only these
+     colours from an app, never its cards, surfaces or layout. */
+  --repcharge-red: #FE3D23;       /* RepCharge brand (logo red orange): strip and name, never a button */
+  --repcharge-red-text: #FE3D23;  /* RepCharge brand as words */
+  --repcharge-yellow: #FFC933;    /* RepCharge core actions and small touches (the bolt yellow) */
+  --repcharge-yellow-text: #FFC933; /* the bolt yellow as words and small marks */
+  --repcharge-link: #0A84FF;      /* RepCharge links (its kit's confirm blue) */
+  --flow-blue: #3DA5FF;           /* Hold the Flow brand. To confirm when its kit is ready */
+  --flow-blue-text: #3DA5FF;      /* Hold the Flow brand as words. To confirm */
+  --ringlight-warm: #FFBA5E;      /* RingLight brand: the warm end of its colour slider */
+  --ringlight-warm-text: #FFBA5E; /* RingLight brand as words */
+  --ringlight-cool: #C8DCFE;      /* RingLight small touches: the cool end of its colour slider */
+  --ringlight-cool-text: #C8DCFE; /* RingLight small touches as words */
+  --ringlight-glow: #FFF0D4;      /* RingLight: the cream ring in its icon (strip and the icon's glow) */
+  --cp-blue: #3B99FC;             /* Couch Potato brand and action: Royal Blue */
+  --cp-blue-text: #3B99FC;        /* Couch Potato brand as words */
+  --cp-action: #3B99FC;           /* Couch Potato main button: Royal Blue at night */
+  --cp-on-action: #0B2D6B;        /* words on it (Midnight Navy) */
+
+  /* Spacing: these eight only */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+
+  /* Text sizes: these eight only. In rem, so people can enlarge text. */
+  --text-label: 0.75rem;    /* 12: small capitals labels */
+  --text-small: 0.875rem;   /* 14: notes, footer, menu subtitles, code */
+  --text-body: 1.0625rem;   /* 17: body text (Apple's default) */
+  --text-lead: 1.1875rem;   /* 19: the line under a page title, expandable row titles */
+  --text-h3: 1.25rem;       /* 20: card titles */
+  --text-h2: 1.5rem;        /* 24: section titles */
+  --text-h1: 2rem;          /* 32: page titles on phones, app page titles, wordmarks */
+  --text-display: 3rem;     /* 48: page titles on wide screens */
+  --leading-body: 1.5;
+  --leading-tight: 1.2;
+
+  /* Corners */
+  --radius-s: 0.5rem;    /* 8: app icons in rows */
+  --radius-m: 0.75rem;   /* 12: buttons, rows, pills of text */
+  --radius-l: 1rem;      /* 16: panels and cards */
+  --radius-pill: 999px;  /* badges, pills and round step numbers */
+
+  /* Sizes */
+  --control: 2.75rem;    /* 44: every button, icon button and tappable row */
+  --line: 1px;           /* borders and dividers */
+  --focus: 2px;          /* the keyboard focus ring */
+  --strip: 3px;          /* the brand strip on app boxes and heroes, and the "you are here" bar */
+  --icon-s: 2.25rem;     /* 36: app icons in menu rows */
+  --icon-m: 4rem;        /* 64: app icons in Home boxes on phones */
+  --icon-l: 6rem;        /* 96: app icons in Home boxes on wide screens, the Home logo */
+  --art: 13.75rem;       /* 220: the icon or logo at the top of an app's page */
+  --page-width: 65rem;   /* 1040: the widest a page gets */
+  --text-width: 45rem;   /* 720: the widest a column of reading text gets */
+  --drawer-width: 20rem; /* 320: the menu drawer */
+  --motion: 250ms;       /* the menu drawer sliding or fading */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* The page's roles. Company pages use Liquid Impulse Labs yellow; each app's
+     scope below points them at that app's colours. */
+  --page-brand: var(--color-lil);         /* strips, step numbers, the app's icon glow */
+  --page-brand-text: var(--color-lil-text); /* the app's name, wordmark and "See" line */
+  --page-strip: linear-gradient(var(--color-lil), var(--color-lil)); /* the brand strip (always a gradient, even of one colour) */
+  --page-action: var(--color-lil);        /* main button fill, selected pill */
+  --page-on-action: var(--color-on-fill); /* words on the main button */
+  --page-link: var(--color-lil-text);     /* links in text */
+  --page-spark: var(--color-lil-text);    /* labels, ticks, + and − on expandable rows, badges (as words or lines) */
+  --page-spark-fill: var(--color-lil);    /* round step numbers (a bright fill with dark words) */
+}
+
+/* Day: follows the device's light setting */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: #F5F5F2;
+    --color-surface: #FFFFFF;
+    --color-raised: #EBEBE6;
+    --color-pressed: #DFDFD9;
+    --color-line: #DCDCD6;
+    --color-text: #161618;
+    --color-muted: #5C5C63;
+    --color-scrim: rgba(0, 0, 0, 0.35);
+    --color-shadow: rgba(0, 0, 0, 0.15);
+    --color-lil-text: #7A5A00;
+    --color-on-fill: #161618;
+    --repcharge-red-text: #C42A12;  /* website day shade: RepCharge's kit is dark only */
+    --repcharge-yellow-text: #7A5A00; /* website day shade, the same as Liquid Impulse Labs yellow as words */
+    --repcharge-link: #0062CC;      /* website day shade of its confirm blue */
+    --flow-blue-text: #0A6CC2;      /* to confirm */
+    --ringlight-warm-text: #161618; /* RingLight's kit keeps its light colours off text on light backgrounds */
+    --ringlight-cool-text: #5C5C63;
+    --cp-blue-text: #102B55;        /* Couch Potato day ink (navy), from its kit */
+    --cp-action: #102B55;           /* Couch Potato main button by day: navy, from its kit */
+    --cp-on-action: #FFFFFF;
+  }
+}
+
+/* Increase Contrast: stronger lines and secondary text, in both modes */
+@media (prefers-contrast: more) {
+  :root {
+    --color-muted: #D1D1D6;
+    --color-line: #5A5A62;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: light) {
+  :root {
+    --color-muted: #3A3A40;
+    --color-line: #8E8E93;
+  }
+}
+
+/* App scopes: an app's page, its Home box, its menu row and its panel on
+   Support, Privacy and Terms. Only colours change. */
+.repcharge {
+  --page-brand: var(--repcharge-red);
+  --page-brand-text: var(--repcharge-red-text);
+  --page-strip: linear-gradient(90deg, var(--repcharge-red), var(--repcharge-yellow));
+  --page-action: var(--repcharge-yellow);
+  --page-on-action: var(--color-on-fill);
+  --page-link: var(--repcharge-link);
+  --page-spark: var(--repcharge-yellow-text);
+  --page-spark-fill: var(--repcharge-yellow);
+}
+.holdtheflow {
+  --page-brand: var(--flow-blue);
+  --page-brand-text: var(--flow-blue-text);
+  --page-strip: linear-gradient(90deg, var(--flow-blue), var(--color-lil));
+  --page-action: var(--flow-blue);
+  --page-on-action: var(--color-on-fill);
+  --page-link: var(--flow-blue-text);
+  --page-spark: var(--color-lil-text);
+  --page-spark-fill: var(--color-lil);
+}
+.ringlight {
+  --page-brand: var(--ringlight-warm);
+  --page-brand-text: var(--ringlight-warm-text);
+  --page-strip: linear-gradient(90deg, var(--ringlight-warm), var(--ringlight-glow), var(--ringlight-cool));
+  --page-action: var(--ringlight-warm);
+  --page-on-action: var(--color-on-fill);
+  --page-link: var(--ringlight-warm-text);
+  --page-spark: var(--ringlight-cool-text);
+  --page-spark-fill: var(--ringlight-cool);
+}
+.couchpotato {
+  --page-brand: var(--cp-blue);
+  --page-brand-text: var(--cp-blue-text);
+  --page-strip: linear-gradient(var(--cp-blue), var(--cp-blue));
+  --page-action: var(--cp-action);
+  --page-on-action: var(--cp-on-action);
+  --page-link: var(--cp-blue-text);
+  --page-spark: var(--cp-blue-text);
+  --page-spark-fill: var(--cp-blue);
+}
