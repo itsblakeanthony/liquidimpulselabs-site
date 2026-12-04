@@ -10,29 +10,54 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/repcharge-favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/repcharge-favicon-64.png">
   <link rel="apple-touch-icon" href="assets/repcharge-apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/menu.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
+      <button class="menu-button" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
       <a class="brand" href="index.html" aria-label="Liquid Impulse Labs home">
         <img src="assets/logo-mark.png" alt="" width="34" height="34">
         <span class="brand-name"><strong>LIQUID IMPULSE</strong><span>LABS</span></span>
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="repcharge.html" class="nav-rc" aria-current="page">RepCharge</a>
-        <a href="holdtheflow.html" class="nav-htf">Hold the Flow</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </nav>
+      <dialog class="drawer" id="site-menu" aria-label="Menu">
+        <div class="drawer-panel">
+          <div class="drawer-head">
+            <a class="brand" href="index.html" aria-label="Liquid Impulse Labs home">
+              <img src="assets/logo-mark.png" alt="" width="34" height="34">
+              <span class="brand-name"><strong>LIQUID IMPULSE</strong><span>LABS</span></span>
+            </a>
+            <button class="drawer-close" type="button" autofocus aria-label="Close menu"><span aria-hidden="true"></span></button>
+          </div>
+          <nav class="site-nav" aria-label="Main">
+            <ul class="menu-links">
+              <li><a href="index.html">Home</a></li>
+            </ul>
+            <p class="menu-heading" id="menu-apps">Apps</p>
+            <ul class="menu-apps" aria-labelledby="menu-apps">
+              <li><a href="repcharge.html" class="nav-rc" aria-current="page"><img src="assets/repcharge-favicon-64.png" alt="" width="36" height="36"><span>RepCharge<small>Strength training for iPhone</small></span></a></li>
+              <li><a href="holdtheflow.html" class="nav-htf"><img src="assets/holdtheflow-favicon-64.png" alt="" width="36" height="36"><span>Hold the Flow<small>A game for iOS, in development</small></span></a></li>
+              <li><a href="ringlight.html" class="nav-rl"><img src="assets/ringlight-favicon-64.png" alt="" width="36" height="36"><span>RingLight<small>Video call light for Windows</small></span></a></li>
+              <li><a href="couchpotato.html" class="nav-cp"><img src="assets/couchpotato-favicon-64.png" alt="" width="36" height="36"><span>Couch Potato<small>Personal project</small></span></a></li>
+            </ul>
+            <ul class="menu-links menu-info">
+              <li><a href="support.html">Support</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </nav>
+        </div>
+      </dialog>
     </div>
   </header>
 
   <main class="repcharge">
     <section class="app-hero">
-      <img class="rc-logo-hero" src="assets/repcharge-logo.svg" alt="RepCharge, powered by Liquid Impulse Labs" width="320" height="202">
+      <div class="app-hero-art"><img src="assets/repcharge-logo.svg" alt="RepCharge, powered by Liquid Impulse Labs" width="320" height="202"></div>
       <div>
         <p class="eyebrow">Coming soon to the App Store</p>
         <h1>A strength training log and planner for iPhone</h1>
@@ -144,7 +169,7 @@
       <h2>Questions</h2>
       <details>
         <summary>Is it free?</summary>
-        <p>Yes. Version 1.0 is free and has no purchases.</p>
+        <p>Yes. It's free and has no purchases.</p>
       </details>
       <details>
         <summary>Do I need an Apple Watch?</summary>
@@ -164,10 +189,9 @@
       </details>
     </section>
 
-    <p style="margin-top:2rem;color:var(--muted)">The training information and the demo plan, which is labelled DEMO in the app, are general information, not medical or personal training advice. Check with a doctor or physiotherapist before starting if you have an injury or a health condition. See our <a href="terms.html#repcharge">Terms of Use</a>.</p>
+    <p class="note">The training information and the demo plan, which is labelled DEMO in the app, are general information, not medical or personal training advice. Check with a doctor or physiotherapist before starting if you have an injury or a health condition. See our <a href="terms.html#repcharge">Terms of Use</a>.</p>
 
     <div class="app-details">
-      <span>Version 1.0</span>
       <span>iPhone only, iOS 17 or later</span>
       <span>Free, no purchases</span>
       <span>Powered by Liquid Impulse Labs</span>

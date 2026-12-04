@@ -9,46 +9,71 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/holdtheflow-favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/holdtheflow-favicon-64.png?v=3">
   <link rel="apple-touch-icon" href="assets/holdtheflow-apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/menu.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
+      <button class="menu-button" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
       <a class="brand" href="index.html" aria-label="Liquid Impulse Labs home">
         <img src="assets/logo-mark.png" alt="" width="34" height="34">
         <span class="brand-name"><strong>LIQUID IMPULSE</strong><span>LABS</span></span>
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="repcharge.html" class="nav-rc">RepCharge</a>
-        <a href="holdtheflow.html" class="nav-htf" aria-current="page">Hold the Flow</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </nav>
+      <dialog class="drawer" id="site-menu" aria-label="Menu">
+        <div class="drawer-panel">
+          <div class="drawer-head">
+            <a class="brand" href="index.html" aria-label="Liquid Impulse Labs home">
+              <img src="assets/logo-mark.png" alt="" width="34" height="34">
+              <span class="brand-name"><strong>LIQUID IMPULSE</strong><span>LABS</span></span>
+            </a>
+            <button class="drawer-close" type="button" autofocus aria-label="Close menu"><span aria-hidden="true"></span></button>
+          </div>
+          <nav class="site-nav" aria-label="Main">
+            <ul class="menu-links">
+              <li><a href="index.html">Home</a></li>
+            </ul>
+            <p class="menu-heading" id="menu-apps">Apps</p>
+            <ul class="menu-apps" aria-labelledby="menu-apps">
+              <li><a href="repcharge.html" class="nav-rc"><img src="assets/repcharge-favicon-64.png" alt="" width="36" height="36"><span>RepCharge<small>Strength training for iPhone</small></span></a></li>
+              <li><a href="holdtheflow.html" class="nav-htf" aria-current="page"><img src="assets/holdtheflow-favicon-64.png" alt="" width="36" height="36"><span>Hold the Flow<small>A game for iOS, in development</small></span></a></li>
+              <li><a href="ringlight.html" class="nav-rl"><img src="assets/ringlight-favicon-64.png" alt="" width="36" height="36"><span>RingLight<small>Video call light for Windows</small></span></a></li>
+              <li><a href="couchpotato.html" class="nav-cp"><img src="assets/couchpotato-favicon-64.png" alt="" width="36" height="36"><span>Couch Potato<small>Personal project</small></span></a></li>
+            </ul>
+            <ul class="menu-links menu-info">
+              <li><a href="support.html">Support</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </nav>
+        </div>
+      </dialog>
     </div>
   </header>
 
   <main class="holdtheflow">
     <section class="app-hero">
-      <div class="htf-hero">
-        <img class="htf-hero-mark" src="assets/holdtheflow-icon.png?v=3" alt="Hold the Flow icon: a water person firing lightning at oil people" width="220" height="220">
-        <p class="htf-wordmark">Hold the <span>Flow</span></p>
+      <div class="app-hero-art">
+        <img src="assets/holdtheflow-icon.png?v=3" alt="Hold the Flow icon: a water person firing lightning at oil people" width="220" height="220">
+        <p class="app-wordmark">Hold the <span>Flow</span></p>
       </div>
       <div>
         <p class="eyebrow">In development for iOS</p>
         <h1>Water against oil, with electricity in between</h1>
-        <p class="lead">Lead a squad of water people holding the path while waves of oil people pour out of a smog covered city. Drag left and right, and your squad fires electric shots on its own.</p>
+        <p class="lead">Lead a squad of water people holding the road out of The Forest, their home, while waves of oil people pour out of a smog covered city. Drag to steer, and your squad fires electric shots on its own.</p>
       </div>
     </section>
 
-    <p style="margin-top:2rem">Liquid and electricity are two things that normally shouldn't mix. Hold the Flow is built on that idea: your army is water, your shots are electricity, and the enemy is oil. Every oil person you stop bursts into petals and leaves flowers behind.</p>
+    <p>Liquid and electricity are two things that normally shouldn't mix. Hold the Flow is built on that idea: your army is water, your shots are electricity, and the enemy is oil. Every oil person you stop bursts into petals and leaves flowers behind.</p>
 
     <h2>How it plays</h2>
     <ol class="steps">
       <li><strong>Steer to aim</strong><span>Start each level with a small squad. Drag to move, and your squad fires straight ahead.</span></li>
       <li><strong>Grow your squad</strong><span>Choose between gates, free hostages and pick a prize from each pair of crates.</span></li>
-      <li><strong>Hold the line</strong><span>Survive the swarm, unleash Overcharge, beat the boss at the end of every level and earn up to three stars.</span></li>
+      <li><strong>Hold the line</strong><span>Survive the swarm, unleash Overcharge, clear the Flood at the end of every level and earn up to three stars.</span></li>
     </ol>
 
     <h2>Features</h2>
@@ -56,31 +81,31 @@
     <div class="grid">
       <div class="panel">
         <h3>Steering is aiming</h3>
-        <p>Drag left and right. Your squad fires straight ahead on its own, so where you stand is what you hit.</p>
+        <p>Drag to steer. Your squad fires straight ahead on its own, so where you stand is what you hit.</p>
       </div>
       <div class="panel">
         <h3>Water people that grow</h3>
-        <p>Ten small water people merge into one big one, and ten big ones into a colossus. Big ones fire a fan of bolts, and split back into small ones when they are hit.</p>
+        <p>Five small water people merge into one big one, and five big ones into a colossus. Bigger ones fire several bolts side by side, and split back down when they are hit.</p>
       </div>
       <div class="panel">
         <h3>Electric shots</h3>
-        <p>Flickering blue and white bolts, with small arcs crackling between your water people. Chain lightning is an upgrade you earn along the way.</p>
+        <p>Bright yellow bolts, with small arcs crackling between your water people. Chain lightning, which jumps from one oil person to the next, is something you earn along the way.</p>
       </div>
     </div>
 
     <h3 class="group-title">On the path</h3>
     <div class="grid">
       <div class="panel">
-        <h3>Two gates, one choice</h3>
-        <p>A blue gate gives a plain bonus. A red gate is a quick sum like ×2 + 10 that can double your squad or cost you half of it. Shoot its glowing number to change it, if that helps you.</p>
+        <h3>Water gate or oil gate</h3>
+        <p>A water gate is a sure bonus. An oil gate is a quick sum like ×2 − 30 that starts as a loss. Shoot its glowing number to change it, and the oil drains away once it pays. Some only get worse.</p>
       </div>
       <div class="panel">
         <h3>Crates and prizes</h3>
-        <p>Crates come in pairs and you can only break one. Prizes include a bigger squad, more range, a wider spray and allies to fight beside you.</p>
+        <p>Crates come in pairs and you can only break one. Prizes include more water people, big water people, more range, faster fire, chain lightning and allies to fight beside you.</p>
       </div>
       <div class="panel">
         <h3>Hostages, forks and dynamite</h3>
-        <p>Free captured water people before they turn, pick a side when the road forks, and set the oil alight with dynamite.</p>
+        <p>Shoot the guards to free captured water people, pick a road when the way forks, and set the oil alight with dynamite.</p>
       </div>
     </div>
 
@@ -88,24 +113,24 @@
     <div class="grid">
       <div class="panel">
         <h3>A swarm of oil people</h3>
-        <p>Grunts, runners, brutes, splitters that burst into four, spitters that throw oil, and guards holding hostages.</p>
+        <p>Grunts, runners, brutes, splitters that burst into four, spitters that throw oil, guards holding hostages, and the Spill, the giant at the back of every Flood.</p>
       </div>
       <div class="panel">
         <h3>Allies and Overcharge</h3>
-        <p>Call in a Geyser Turret, a Water Golem, a Storm Cloud or a Tidal Wave, and fill the Overcharge meter to strike everything in range with lightning.</p>
+        <p>Win a Geyser Turret, a Storm Cloud, a Water Golem or a Tidal Wave and call it in when you need it. Your hits fill the Overcharge meter, ready to strike the oil in range with lightning.</p>
       </div>
       <div class="panel">
-        <h3>Hold the valley</h3>
-        <p>Oil people that slip past poison the valley. Let the Valley bar empty and the level is lost, so every shot counts.</p>
+        <h3>Protect The Forest</h3>
+        <p>Oil people that slip past poison The Forest. Let it run dry and the level is lost, so every shot counts.</p>
       </div>
     </div>
 
     <h2>The Water Cycle</h2>
-    <p>The game travels through the Water Cycle. Each region is a different state of water, and your squad changes form to match. At the end of each region you destroy the Source of the oil and free that region's Spring, a giant water spirit that sends you on to the next.</p>
+    <p>The game travels through the Water Cycle. Each world is a different state of water, and your squad changes form to match. At the end of each world you destroy the Source of the oil and free that world's Spring, a giant water spirit that sends you on to the next. The first release is World 1, River, and later worlds are planned for updates.</p>
     <div class="grid">
       <div class="panel">
         <h3>1. River</h3>
-        <p>A valley under attack from a smog covered city. Water people.</p>
+        <p>The road out of The Forest, under attack from a smog covered city. Water people. 100 levels across four regions, Dawn, Midday, Storm and Night, ending at the city's Refinery.</p>
       </div>
       <div class="panel">
         <h3>2. Rain</h3>
@@ -129,6 +154,7 @@
       <strong>Planned for launch</strong>
       <span>Plays fully offline</span>
       <span>No adverts</span>
+      <span>Free, with optional purchases</span>
       <span>Optional Game Center leaderboards</span>
     </section>
 
@@ -144,11 +170,15 @@
       </details>
       <details>
         <summary>Is there more than the main levels?</summary>
-        <p>The plan includes an Endless mode for each region and a daily challenge that is the same for every player in a region that day.</p>
+        <p>Yes. Each world has its own Endless mode, which opens once you clear the first region. There is also a Daily challenge that is the same for every player that day, and you can replay finished levels on Hard.</p>
+      </details>
+      <details>
+        <summary>How hard is it?</summary>
+        <p>You choose Easy, Medium or Hard when you start, and you can change it any time in Settings. Win the Refinery on Hard to unlock Extreme.</p>
       </details>
     </section>
 
-    <p style="margin-top:2rem;color:var(--muted)">Hold the Flow is a working title, and the details on this page may change as development continues.</p>
+    <p class="note">Hold the Flow is a working title, and the details on this page may change as development continues.</p>
 
     <div class="app-details">
       <span>In development</span>

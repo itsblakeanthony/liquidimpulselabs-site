@@ -9,23 +9,48 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=2">
   <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/menu.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
+      <button class="menu-button" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
       <a class="brand" href="index.html" aria-label="Liquid Impulse Labs home">
         <img src="assets/logo-mark.png" alt="" width="34" height="34">
         <span class="brand-name"><strong>LIQUID IMPULSE</strong><span>LABS</span></span>
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="repcharge.html" class="nav-rc">RepCharge</a>
-        <a href="holdtheflow.html" class="nav-htf">Hold the Flow</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html" aria-current="page">Terms</a>
-      </nav>
+      <dialog class="drawer" id="site-menu" aria-label="Menu">
+        <div class="drawer-panel">
+          <div class="drawer-head">
+            <a class="brand" href="index.html" aria-label="Liquid Impulse Labs home">
+              <img src="assets/logo-mark.png" alt="" width="34" height="34">
+              <span class="brand-name"><strong>LIQUID IMPULSE</strong><span>LABS</span></span>
+            </a>
+            <button class="drawer-close" type="button" autofocus aria-label="Close menu"><span aria-hidden="true"></span></button>
+          </div>
+          <nav class="site-nav" aria-label="Main">
+            <ul class="menu-links">
+              <li><a href="index.html">Home</a></li>
+            </ul>
+            <p class="menu-heading" id="menu-apps">Apps</p>
+            <ul class="menu-apps" aria-labelledby="menu-apps">
+              <li><a href="repcharge.html" class="nav-rc"><img src="assets/repcharge-favicon-64.png" alt="" width="36" height="36"><span>RepCharge<small>Strength training for iPhone</small></span></a></li>
+              <li><a href="holdtheflow.html" class="nav-htf"><img src="assets/holdtheflow-favicon-64.png" alt="" width="36" height="36"><span>Hold the Flow<small>A game for iOS, in development</small></span></a></li>
+              <li><a href="ringlight.html" class="nav-rl"><img src="assets/ringlight-favicon-64.png" alt="" width="36" height="36"><span>RingLight<small>Video call light for Windows</small></span></a></li>
+              <li><a href="couchpotato.html" class="nav-cp"><img src="assets/couchpotato-favicon-64.png" alt="" width="36" height="36"><span>Couch Potato<small>Personal project</small></span></a></li>
+            </ul>
+            <ul class="menu-links menu-info">
+              <li><a href="support.html">Support</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="terms.html" aria-current="page">Terms</a></li>
+            </ul>
+          </nav>
+        </div>
+      </dialog>
     </div>
   </header>
 
@@ -35,13 +60,14 @@
     <nav class="app-picker" aria-label="Choose an app">
       <a class="repcharge" href="#repcharge">RepCharge</a>
       <a class="holdtheflow" href="#holdtheflow">Hold the Flow</a>
+      <a class="ringlight" href="#ringlight">RingLight</a>
     </nav>
 
     <div class="app-docs">
     <section class="app-doc repcharge" id="repcharge" aria-label="RepCharge">
       <p class="meta"><strong>RepCharge, by Liquid Impulse Labs. End User Licence Agreement</strong><br>
         Effective date: 09/10/2026</p>
-      <p>RepCharge ("the app") is licensed to you by Liquid Impulse Labs ("we", "us"), [Postal address to be added], for use only under these terms. These terms are an agreement between you and Liquid Impulse Labs. By downloading or using the app, you agree to them. If you do not agree, do not use the app.</p>
+      <p>RepCharge ("the app") is licensed to you by Liquid Impulse Labs ("we", "us") for use only under these terms. These terms are an agreement between you and Liquid Impulse Labs. By downloading or using the app, you agree to them. If you do not agree, do not use the app.</p>
       <p>Apple is not a party to these terms and has no responsibility for the app or its content. We are solely responsible for the app. These terms do not allow any use of the app that conflicts with the Apple Media Services Terms and Conditions. We reserve all rights not expressly given to you in these terms.</p>
       <details class="section" id="rc-s1">
         <summary><h2>1. The app</h2></summary>
@@ -84,7 +110,7 @@
       </details>
       <details class="section" id="rc-s9">
         <summary><h2>9. Purchases</h2></summary>
-      <p>Version 1.0 of the app has no purchases. If we offer purchases in future, terms for them will be added to these terms, and their prices will be shown before you buy.</p>
+      <p>This version of the app has no purchases. If we offer purchases in future, terms for them will be added to these terms, and their prices will be shown before you buy.</p>
       </details>
       <details class="section" id="rc-s10">
         <summary><h2>10. Acceptable use</h2></summary>
@@ -144,16 +170,16 @@
       <ul>
         <li>Help with the app: <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a></li>
         <li>General enquiries: <a href="mailto:contact@liquidimpulselabs.com">contact@liquidimpulselabs.com</a></li>
-        <li>Postal address: [To be added]</li>
+        <!-- Postal address removed while nothing is published. Add it back here before an app goes on the App Store. -->
       </ul>
       </details>
     </section>
 
     <section class="app-doc holdtheflow" id="holdtheflow" aria-label="Hold the Flow">
       <p class="meta"><strong>Hold the Flow, by Liquid Impulse Labs. End User Licence Agreement</strong><br>
-        Effective date: 09/10/2026</p>
+        Effective date: 03/12/2026</p>
       <p>Hold the Flow is in development. These terms describe the game as it is being built. We will check them again before release, and update the effective date if anything changes.</p>
-      <p>Hold the Flow ("the game") is licensed to you by Liquid Impulse Labs ("we", "us"), [Postal address to be added], for use only under these terms. These terms are an agreement between you and Liquid Impulse Labs. By downloading or playing the game, you agree to them. If you do not agree, do not play the game.</p>
+      <p>Hold the Flow ("the game") is licensed to you by Liquid Impulse Labs ("we", "us") for use only under these terms. These terms are an agreement between you and Liquid Impulse Labs. By downloading or playing the game, you agree to them. If you do not agree, do not play the game.</p>
       <p>Apple is not a party to these terms and has no responsibility for the game or its content. We are solely responsible for the game. These terms do not allow any use of the game that conflicts with the Apple Media Services Terms and Conditions. We reserve all rights not expressly given to you in these terms.</p>
       <details class="section" id="htf-s1">
         <summary><h2>1. The game</h2></summary>
@@ -179,7 +205,8 @@
         <summary><h2>6. Drops and items in the game</h2></summary>
       <p>Drops are the game's currency. You earn them by playing, and you can also buy them.</p>
       <ul>
-        <li>Drops and the items you unlock with them, such as lives, boosters and cosmetics, are part of your licence to use the game. They have no value outside the game, and cannot be exchanged for money, sold or transferred to anyone else.</li>
+        <li>Drops buy lives and boosters, which are used up. Drops, and what you get with them, are part of your licence to use the game. They have no value outside the game, and cannot be exchanged for money, sold or transferred to anyone else.</li>
+        <li>Things you keep for good, such as the Supporter pack and water styles, are bought with money, never with Drops.</li>
         <li>Drops do not expire. Drops you earn and Drops you buy work the same way.</li>
         <li>We will not take away Drops or items you have, except when you use Reset progress or delete the game (<a href="#htf-s8">section 8</a>).</li>
         <li>Boosters are switched off on leaderboards, so leaderboards stay fair.</li>
@@ -190,8 +217,8 @@
         <summary><h2>7. Purchases</h2></summary>
       <ul>
         <li>Purchases are made through the App Store. Apple takes payment and handles it under its own terms. The price is shown in your App Store currency before you buy.</li>
-        <li>Drops bought with money are added to your balance straight away and are used up when you spend them. Restore purchases cannot bring back Drops, but if iCloud is on, your Drops balance is kept in your iCloud account and carries over to your other devices.</li>
-        <li>The Supporter pack is a one time purchase. You can bring it back on another device, or after deleting the game, with Restore purchases in the game's settings or the shop.</li>
+        <li>Drops bought with money are added to your balance straight away and are used up when you spend them. Restore purchases cannot bring back Drops. If you are signed in to Game Center, Drops you bought come back when you restore your backup onto the same device or a new phone that replaces it, but not when you copy it to a different device (<a href="#htf-s8">section 8</a>).</li>
+        <li>The Supporter pack and water styles are one time purchases. You can bring them back on another device, or after deleting the game, with Restore purchases in the game's settings or the shop.</li>
         <li>Where a purchase can be shared with Family Sharing, the App Store shows this before you buy.</li>
         <li>To ask for a refund, go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Apple decides refunds under its own terms. Nothing in these terms affects your statutory rights.</li>
         <li>You never need to buy anything to finish the game.</li>
@@ -199,7 +226,7 @@
       </details>
       <details class="section" id="htf-s8">
         <summary><h2>8. Your progress</h2></summary>
-      <p>Your progress, stars, Drops and items are saved on your device. If you are signed in to iCloud, they are also kept in your own iCloud account, so they carry over to your other devices and to a new device. Reset progress in the game's settings permanently deletes them from your device and from iCloud, including any Drops you have not spent. If iCloud is off, deleting the game also permanently deletes them. We do not hold a copy, so we cannot get them back. The Supporter pack can always be brought back with Restore purchases.</p>
+      <p>Your progress, stars, Drops and items are saved on your device. If you are signed in to Game Center, with iCloud Drive on, they are also backed up in your own iCloud account, so you can restore them if you delete the game or get a new phone. Each device keeps its own backup, and devices do not share one game. Restoring onto the same device, or a new phone that replaces it, moves your game, including Drops you bought. Restoring onto a different device copies your progress, stars and earned Drops, but not Drops you bought. Reset progress in the game's settings permanently deletes them from your device and its backup, including any Drops you have not spent. Without a backup, deleting the game also permanently deletes them. We do not hold a copy, so we cannot get them back. The Supporter pack and water styles can always be brought back with Restore purchases.</p>
       </details>
       <details class="section" id="htf-s9">
         <summary><h2>9. Game Center and leaderboards</h2></summary>
@@ -271,9 +298,23 @@
       <ul>
         <li>Help with the game: <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a></li>
         <li>General enquiries: <a href="mailto:contact@liquidimpulselabs.com">contact@liquidimpulselabs.com</a></li>
-        <li>Postal address: [To be added]</li>
+        <!-- Postal address removed while nothing is published. Add it back here before an app goes on the App Store. -->
       </ul>
       </details>
+    </section>
+    <section class="app-doc ringlight" id="ringlight" aria-label="RingLight">
+      <p class="meta"><strong>RingLight, by Liquid Impulse Labs. Terms of use</strong><br>
+        Effective date: 03/12/2026</p>
+      <p>RingLight is free and open source. You may use, copy, change and share it under the <a href="https://github.com/itsblakeanthony/ringlight/blob/exe/LICENSE">MIT licence</a>, which comes with its source code on GitHub. Those are its terms: there is nothing else to agree to.</p>
+      <h2>The short version</h2>
+      <ul>
+        <li>RingLight is free, with no purchases.</li>
+        <li>As the MIT licence says, it is provided as is, without any warranty. Nothing in this affects your statutory rights as a consumer.</li>
+        <li>If you share a copy, changed or not, keep the licence and copyright notice with it.</li>
+        <li>RingLight is not made by or affiliated with Apple.</li>
+      </ul>
+      <h2>Privacy and support</h2>
+      <p>RingLight never connects to the internet. See our <a href="privacy.html#ringlight">privacy policy</a>, and for help, our <a href="support.html#ringlight">support page</a> or <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a>.</p>
     </section>
     </div>
   </main>

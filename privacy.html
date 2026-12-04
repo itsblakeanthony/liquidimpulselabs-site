@@ -9,23 +9,48 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=2">
   <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/menu.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
+      <button class="menu-button" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
       <a class="brand" href="index.html" aria-label="Liquid Impulse Labs home">
         <img src="assets/logo-mark.png" alt="" width="34" height="34">
         <span class="brand-name"><strong>LIQUID IMPULSE</strong><span>LABS</span></span>
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="repcharge.html" class="nav-rc">RepCharge</a>
-        <a href="holdtheflow.html" class="nav-htf">Hold the Flow</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html" aria-current="page">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </nav>
+      <dialog class="drawer" id="site-menu" aria-label="Menu">
+        <div class="drawer-panel">
+          <div class="drawer-head">
+            <a class="brand" href="index.html" aria-label="Liquid Impulse Labs home">
+              <img src="assets/logo-mark.png" alt="" width="34" height="34">
+              <span class="brand-name"><strong>LIQUID IMPULSE</strong><span>LABS</span></span>
+            </a>
+            <button class="drawer-close" type="button" autofocus aria-label="Close menu"><span aria-hidden="true"></span></button>
+          </div>
+          <nav class="site-nav" aria-label="Main">
+            <ul class="menu-links">
+              <li><a href="index.html">Home</a></li>
+            </ul>
+            <p class="menu-heading" id="menu-apps">Apps</p>
+            <ul class="menu-apps" aria-labelledby="menu-apps">
+              <li><a href="repcharge.html" class="nav-rc"><img src="assets/repcharge-favicon-64.png" alt="" width="36" height="36"><span>RepCharge<small>Strength training for iPhone</small></span></a></li>
+              <li><a href="holdtheflow.html" class="nav-htf"><img src="assets/holdtheflow-favicon-64.png" alt="" width="36" height="36"><span>Hold the Flow<small>A game for iOS, in development</small></span></a></li>
+              <li><a href="ringlight.html" class="nav-rl"><img src="assets/ringlight-favicon-64.png" alt="" width="36" height="36"><span>RingLight<small>Video call light for Windows</small></span></a></li>
+              <li><a href="couchpotato.html" class="nav-cp"><img src="assets/couchpotato-favicon-64.png" alt="" width="36" height="36"><span>Couch Potato<small>Personal project</small></span></a></li>
+            </ul>
+            <ul class="menu-links menu-info">
+              <li><a href="support.html">Support</a></li>
+              <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </nav>
+        </div>
+      </dialog>
     </div>
   </header>
 
@@ -35,6 +60,7 @@
     <nav class="app-picker" aria-label="Choose an app">
       <a class="repcharge" href="#repcharge">RepCharge</a>
       <a class="holdtheflow" href="#holdtheflow">Hold the Flow</a>
+      <a class="ringlight" href="#ringlight">RingLight</a>
     </nav>
 
     <div class="app-docs">
@@ -47,7 +73,7 @@
         <li><strong>What personal information do we process?</strong> Only what you choose to send us by email, such as a question, a problem report or a crash report. Your training data stays on your iPhone, and we never receive it.</li>
         <li><strong>Do we process sensitive personal information?</strong> No. The app reads Apple Health on your iPhone to show workout data, but health data never leaves your iPhone and never reaches us.</li>
         <li><strong>Do we receive information from third parties?</strong> Only crash reports and app statistics that Apple shares with us if you have allowed this on your iPhone. They do not identify you. See <a href="#rc-s7">section 7</a>.</li>
-        <li><strong>Do we use cookies, analytics or tracking?</strong> No, in the app or on the website. Version 1.0 has no accounts, no adverts and no purchases.</li>
+        <li><strong>Do we use cookies, analytics or tracking?</strong> No, in the app or on the website. The app has no accounts, no adverts and no purchases.</li>
         <li><strong>Do we sell your information or use it for advertising?</strong> No.</li>
         <li><strong>Do we make automated decisions about you?</strong> No. We do not profile you.</li>
         <li><strong>What are your rights?</strong> Under UK data protection law you can ask to see, correct or delete the personal data we hold about you, and you can object to how we use it. See <a href="#rc-s15">section 15</a>.</li>
@@ -127,7 +153,7 @@
       </details>
       <details class="section" id="rc-s9">
         <summary><h2>9. Cookies and tracking</h2></summary>
-      <p>The app has no tracking, adverts, analytics or accounts in version 1.0, and no purchases. The website does not use cookies, analytics or tracking scripts. Because we do not track you, there is nothing for your browser's Do Not Track setting to switch off. If any of this changes in a future version, we will update this policy and tell you.</p>
+      <p>The app has no tracking, adverts, analytics or accounts, and no purchases. The website does not use cookies, analytics or tracking scripts. Because we do not track you, there is nothing for your browser's Do Not Track setting to switch off. If any of this changes in a future version, we will update this policy and tell you.</p>
       </details>
       <details class="section" id="rc-s10">
         <summary><h2>10. International transfers</h2></summary>
@@ -174,20 +200,20 @@
       <ul>
         <li>Data controller: Liquid Impulse Labs</li>
         <li>Privacy and data requests: <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a></li>
-        <li>Postal address: [To be added]</li>
+        <!-- Postal address removed while nothing is published. Add it back here before an app goes on the App Store. -->
       </ul>
       </details>
     </section>
 
     <section class="app-doc holdtheflow" id="holdtheflow" aria-label="Hold the Flow">
       <p class="meta"><strong>Hold the Flow, by Liquid Impulse Labs</strong><br>
-        Effective date: 09/10/2026</p>
+        Effective date: 03/12/2026</p>
       <p>Hold the Flow is in development. This policy describes how the game is being built. We will check it again before release, and update the effective date if anything changes.</p>
       <p>This privacy policy explains how Liquid Impulse Labs ("we", "us") collects, uses and shares information when you play Hold the Flow ("the game") or visit liquidimpulselabs.com ("the website"). Liquid Impulse Labs is the data controller for the personal data it describes. If you have any questions, email <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a>.</p>
       <h2>The short version</h2>
       <ul>
         <li>We do not know who you are. The game never asks for your name, age or email.</li>
-        <li>Your progress is saved on your device, and in your own iCloud account if iCloud is on. It is never sent to us.</li>
+        <li>Your progress is saved on your device, and backed up in your own iCloud account if you are signed in to Game Center. It is never sent to us.</li>
         <li>There are no adverts, no chat and no tracking.</li>
         <li>If you choose to post your scores, other players can see your Game Center name and your scores. You can stop at any time.</li>
         <li>Buying things in the game goes through Apple. We never see payment details.</li>
@@ -207,7 +233,7 @@
       <details class="section" id="htf-s1">
         <summary><h2>1. What information we collect</h2></summary>
       <p><strong>In the game.</strong> The game keeps your progress, stars, best scores, Drops, the items you have unlocked and your settings. They are stored in the game on your device. We do not receive a copy.</p>
-      <p><strong>iCloud.</strong> If you are signed in to iCloud, the game also keeps a copy of this data in your own iCloud account through Apple, so your progress and Drops carry over to your other devices and to a new device. Apple provides iCloud under its own privacy policy, and we cannot access your iCloud data. If iCloud is off, the game saves on your device only.</p>
+      <p><strong>Backup through Game Center.</strong> If you are signed in to Game Center, with iCloud Drive on, the game backs up this data in your own iCloud account using Game Center's saved games, so you can restore it if you delete the game or get a new phone. Each device keeps its own backup. When the game lists your backups to restore, it shows the type of device, the level and the date, never your device's name or your Game Center player ID. Apple provides Game Center and iCloud under its own privacy policy, and we cannot access your backup. This is separate from posting scores, which stays off until you turn it on. Without Game Center or iCloud Drive, the game saves on your device only.</p>
       <p><strong>Game Center.</strong> If you sign in to Game Center and choose to post your scores, Apple shares your Game Center name and scores with other players and with us. See <a href="#htf-s4">section 4</a>.</p>
       <p><strong>Purchases.</strong> Purchases are made through Apple. Apple tells the game what you have bought so it can unlock it, but we never receive your name, Apple Account or payment details. See <a href="#htf-s5">section 5</a>.</p>
       <p><strong>Information you send us.</strong> When you email us, we receive your email address, what you write and anything attached.</p>
@@ -271,7 +297,7 @@
       <details class="section" id="htf-s10">
         <summary><h2>10. How long we keep information</h2></summary>
       <ul>
-        <li>The game's data stays on your device, and in your iCloud account if iCloud is on, until you use Reset progress.</li>
+        <li>The game's data stays on your device, and in its backup in your iCloud account if you are signed in to Game Center, until you use Reset progress.</li>
         <li>Game Center scores are kept by Apple under its own rules.</li>
         <li>Emails you send us are deleted within 12 months.</li>
         <li>Crash reports and statistics from Apple are kept by Apple in our developer account, under Apple's own rules.</li>
@@ -281,8 +307,8 @@
         <summary><h2>11. How to review, update or delete your data</h2></summary>
       <ul>
         <li>Your progress is on your own device, so you can see it in the game.</li>
-        <li>To delete it, use Reset progress in the game's settings. This deletes it from your device and from your iCloud account, including any Drops you have not spent, and we cannot get them back.</li>
-        <li>Deleting the game removes its data from your device. If iCloud is on, the copy in your iCloud account stays, so your progress comes back if you install the game again.</li>
+        <li>To delete it, use Reset progress in the game's settings. This deletes it from your device and its backup, including any Drops you have not spent, and we cannot get them back.</li>
+        <li>Deleting the game removes its data from your device. If you are signed in to Game Center, the backup in your iCloud account stays, so you can restore your progress if you install the game again.</li>
         <li>To stop posting scores, turn off leaderboards in the game's settings. Apple holds your Game Center data. You can ask Apple for a copy of it, or to delete it, at <a href="https://privacy.apple.com">privacy.apple.com</a>.</li>
         <li>To ask us to delete emails you have sent us, email <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a>.</li>
       </ul>
@@ -305,7 +331,7 @@
       <details class="section" id="htf-s14">
         <summary><h2>14. Your rights</h2></summary>
       <p><strong>Your right to object.</strong> We use your information based on our legitimate interests (<a href="#htf-s3">section 3</a>). You have the right to object to this at any time. If you object, we will stop, unless we have strong legitimate grounds to continue or need the information for a legal claim. To object, email <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a>.</p>
-      <p>Under UK data protection law (UK GDPR) you can also ask to access, correct or delete personal data we hold about you, to restrict how we use it, and to receive a copy. As the game's data is on your own device and in your own iCloud account, you control it directly. The only personal data we hold is what you email us, and leaderboard scores if you choose to post them.</p>
+      <p>Under UK data protection law (UK GDPR) you can also ask to access, correct or delete personal data we hold about you, to restrict how we use it, and to receive a copy. As the game's data is on your own device and backed up in your own iCloud account, you control it directly. The only personal data we hold is what you email us, and leaderboard scores if you choose to post them.</p>
       <p>To make a request, email <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a>. A parent or carer can make a request for their child. We may need to check your identity before acting on a request. We will respond within one month, and there is normally no charge.</p>
       <p>You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a> or on 0303 123 1113. We would appreciate the chance to help first, so please contact us before you complain.</p>
       </details>
@@ -318,7 +344,62 @@
       <ul>
         <li>Data controller: Liquid Impulse Labs</li>
         <li>Privacy and data requests: <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a></li>
-        <li>Postal address: [To be added]</li>
+        <!-- Postal address removed while nothing is published. Add it back here before an app goes on the App Store. -->
+      </ul>
+      </details>
+    </section>
+    <section class="app-doc ringlight" id="ringlight" aria-label="RingLight">
+      <p class="meta"><strong>RingLight, by Liquid Impulse Labs</strong><br>
+        Effective date: 03/12/2026</p>
+      <p>This privacy policy explains how Liquid Impulse Labs ("we", "us") collects, uses and shares information when you use RingLight ("the app") for Windows or visit liquidimpulselabs.com ("the website"). Liquid Impulse Labs is the data controller for the personal data it describes. If you have any questions, email <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a>.</p>
+      <h2>The short version</h2>
+      <ul>
+        <li>The app never connects to the internet, and sends us nothing.</li>
+        <li>It never opens your camera. It only reads Windows' own report of whether a camera is in use.</li>
+        <li>Your settings are saved on your PC. We never receive them.</li>
+        <li>There is no account, no adverts, no analytics and no tracking.</li>
+      </ul>
+      <details class="section" id="rl-s1">
+        <summary><h2>1. What the app uses on your PC</h2></summary>
+      <p>To do its job, the app reads some information on your PC. None of it leaves your PC.</p>
+      <ul>
+        <li><strong>Camera in use:</strong> whether any camera is streaming, from Windows, and only while automatic mode is on. The app does not open the camera, see its picture or see which app is using it.</li>
+        <li><strong>Light sensor:</strong> if your PC has an ambient light sensor and you choose In low light, how bright the room is.</li>
+        <li><strong>Your time zone and region:</strong> to work out sunset and sunrise. If you add your latitude and longitude to the settings file, those are used instead. The app does not use Windows location services.</li>
+        <li><strong>Your screens:</strong> their size, scaling and brightness. The app reads brightness to see whether Boost screen brightness can work, and changes it only while Boost is on.</li>
+      </ul>
+      </details>
+      <details class="section" id="rl-s2">
+        <summary><h2>2. What the app saves</h2></summary>
+      <p>The app saves your settings in <code>%APPDATA%\RingLight\settings.ini</code>, any errors in <code>%APPDATA%\RingLight\error.log</code>, and a status report in <code>%APPDATA%\RingLight\status.txt</code> when you ask for one. If you turn on Start with Windows, it adds itself to the programs Windows starts when you sign in. These stay on your PC. We do not receive a copy.</p>
+      </details>
+      <details class="section" id="rl-s3">
+        <summary><h2>3. Information you send us</h2></summary>
+      <p>When you email us, we receive your email address, what you write and anything you attach, such as a status report or error log. Please check an attachment before you send it: a status report shows the place used for sunset times, which is your exact position if you added it to the settings file, and an error log can include your Windows user name in file paths. We use this only to reply to you, give you support and fix problems, based on our legitimate interests. Emails you send us are deleted within 12 months.</p>
+      </details>
+      <details class="section" id="rl-s4">
+        <summary><h2>4. Downloading the app and the website</h2></summary>
+      <p>The app is downloaded from GitHub, and the website is hosted on GitHub Pages. GitHub may record visitors' IP addresses under its own privacy statement. The website does not use cookies, analytics or tracking scripts.</p>
+      </details>
+      <details class="section" id="rl-s5">
+        <summary><h2>5. Sharing</h2></summary>
+      <p>We do not sell personal data, and we do not share it for advertising. We share it only with the service providers we use to run the website and receive email (GitHub and our email provider), or where the law requires it. They may process data outside the UK, using legal safeguards approved for these transfers.</p>
+      </details>
+      <details class="section" id="rl-s6">
+        <summary><h2>6. Your rights</h2></summary>
+      <p>Under UK data protection law (UK GDPR) you can ask to access, correct or delete personal data we hold about you, to restrict or object to how we use it, and to receive a copy. The only personal data we hold is what you email us. To delete the app's own data, turn off Start with Windows, quit the app, then delete the <code>%APPDATA%\RingLight</code> folder.</p>
+      <p>To make a request, email <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a>. We will respond within one month, and there is normally no charge. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>, though we would appreciate the chance to help first.</p>
+      </details>
+      <details class="section" id="rl-s7">
+        <summary><h2>7. Changes to this policy</h2></summary>
+      <p>If a future version of the app works differently, we will update this policy and its effective date before that change is published on GitHub.</p>
+      </details>
+      <details class="section" id="rl-s8">
+        <summary><h2>8. Contact</h2></summary>
+      <ul>
+        <li>Data controller: Liquid Impulse Labs</li>
+        <li>Privacy and data requests: <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a></li>
+        <!-- Postal address removed while nothing is published. Add it back here before an app goes on the App Store. -->
       </ul>
       </details>
     </section>
