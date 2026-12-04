@@ -18,6 +18,7 @@
   --color-line: #2A2A2F;      /* borders and dividers */
   --color-text: #F2F2F0;      /* text, and the keyboard focus ring */
   --color-muted: #A3A3A8;     /* secondary text */
+  --color-bar: rgba(14, 14, 16, 0.72); /* the top bar: the page colour, see-through so the page shows frosted behind it */
   --color-scrim: rgba(0, 0, 0, 0.6);    /* dims the page behind the menu drawer */
   --color-shadow: rgba(0, 0, 0, 0.5);   /* the menu drawer's shadow */
   --color-lil: #FFC933;       /* Liquid Impulse Labs yellow: the logo, and the main button on company pages */
@@ -76,6 +77,7 @@
   --line: 1px;           /* borders and dividers */
   --focus: 2px;          /* the keyboard focus ring */
   --strip: 3px;          /* the brand strip on app boxes and heroes, and the "you are here" bar */
+  --icon-xs: 1.5rem;     /* 24: app icons in the menu's Support, Privacy and Terms lists */
   --icon-s: 2.25rem;     /* 36: app icons in menu rows */
   --icon-m: 4rem;        /* 64: app icons in Home boxes on phones */
   --icon-l: 6rem;        /* 96: app icons in Home boxes on wide screens, the Home logo */
@@ -83,6 +85,7 @@
   --page-width: 65rem;   /* 1040: the widest a page gets */
   --text-width: 45rem;   /* 720: the widest a column of reading text gets */
   --drawer-width: 20rem; /* 320: the menu drawer */
+  --bar-frost: saturate(180%) blur(20px); /* the frosted look behind the top bar, as on Apple's website */
   --motion: 250ms;       /* the menu drawer sliding or fading */
   --ease: cubic-bezier(0.2, 0, 0, 1);
 
@@ -108,6 +111,7 @@
     --color-line: #DCDCD6;
     --color-text: #161618;
     --color-muted: #5C5C63;
+    --color-bar: rgba(245, 245, 242, 0.72);
     --color-scrim: rgba(0, 0, 0, 0.35);
     --color-shadow: rgba(0, 0, 0, 0.15);
     --color-lil-text: #7A5A00;
@@ -127,6 +131,8 @@
 /* Increase Contrast: stronger lines and secondary text, in both modes */
 @media (prefers-contrast: more) {
   :root {
+    --color-bar: var(--color-bg); /* solid top bar, no see-through */
+    --bar-frost: none;
     --color-muted: #D1D1D6;
     --color-line: #5A5A62;
   }
@@ -179,4 +185,12 @@
   --page-link: var(--cp-blue-text);
   --page-spark: var(--cp-blue-text);
   --page-spark-fill: var(--cp-blue);
+}
+
+/* Reduce Transparency (where the browser reports it): a solid top bar */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-bar: var(--color-bg);
+    --bar-frost: none;
+  }
 }

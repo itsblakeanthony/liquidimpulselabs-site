@@ -44,9 +44,27 @@
               <li><a href="couchpotato.html" class="nav-cp"><img src="assets/couchpotato-favicon-64.png" alt="" width="36" height="36"><span>Couch Potato<small>Personal project</small></span></a></li>
             </ul>
             <ul class="menu-links menu-info">
-              <li><a href="support.html" aria-current="page">Support</a></li>
-              <li><a href="privacy.html">Privacy</a></li>
-              <li><a href="terms.html">Terms</a></li>
+              <li><details class="menu-group" open><summary>Support</summary>
+                <ul>
+                  <li><a href="repcharge-support.html"><img src="assets/repcharge-favicon-64.png" alt="" width="24" height="24">RepCharge</a></li>
+                  <li><a href="holdtheflow-support.html"><img src="assets/holdtheflow-favicon-64.png" alt="" width="24" height="24">Hold the Flow</a></li>
+                  <li><a href="ringlight-support.html"><img src="assets/ringlight-favicon-64.png" alt="" width="24" height="24">RingLight</a></li>
+                </ul>
+              </details></li>
+              <li><details class="menu-group"><summary>Privacy</summary>
+                <ul>
+                  <li><a href="repcharge-privacy.html"><img src="assets/repcharge-favicon-64.png" alt="" width="24" height="24">RepCharge</a></li>
+                  <li><a href="holdtheflow-privacy.html"><img src="assets/holdtheflow-favicon-64.png" alt="" width="24" height="24">Hold the Flow</a></li>
+                  <li><a href="ringlight-privacy.html"><img src="assets/ringlight-favicon-64.png" alt="" width="24" height="24">RingLight</a></li>
+                </ul>
+              </details></li>
+              <li><details class="menu-group"><summary>Terms</summary>
+                <ul>
+                  <li><a href="repcharge-terms.html"><img src="assets/repcharge-favicon-64.png" alt="" width="24" height="24">RepCharge</a></li>
+                  <li><a href="holdtheflow-terms.html"><img src="assets/holdtheflow-favicon-64.png" alt="" width="24" height="24">Hold the Flow</a></li>
+                  <li><a href="ringlight-terms.html"><img src="assets/ringlight-favicon-64.png" alt="" width="24" height="24">RingLight</a></li>
+                </ul>
+              </details></li>
             </ul>
           </nav>
         </div>
@@ -54,160 +72,36 @@
     </div>
   </header>
 
-  <main class="narrow legal">
+  <main class="narrow legal" data-moved="support">
     <h1>Support</h1>
     <p class="meta">Choose an app to see its help.</p>
-    <nav class="app-picker" aria-label="Choose an app">
-      <a class="repcharge" href="#repcharge">RepCharge</a>
-      <a class="holdtheflow" href="#holdtheflow">Hold the Flow</a>
-      <a class="ringlight" href="#ringlight">RingLight</a>
-    </nav>
 
-    <div class="app-docs">
-    <section class="app-doc repcharge" id="repcharge" aria-label="RepCharge">
-      <p class="meta"><strong>RepCharge, by Liquid Impulse Labs</strong></p>
-      <h2>Contact support</h2>
-      <p>Email <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a>. The quickest way is Settings › Report a problem in the app. It prepares an email with a diagnostic report, the app version, the build, the iOS version and the device model attached, so we can help sooner. You see what is attached before anything is sent.</p>
-      <h2>Report a bug or a crash</h2>
-      <ul>
-        <li>In the app, go to Settings › Report a problem, describe what happened and what you were doing, and send the email.</li>
-        <li>If the app closes unexpectedly, the next time you open it, it asks whether to send a crash report to <a href="mailto:bugs@liquidimpulselabs.com">bugs@liquidimpulselabs.com</a>. You see exactly what is attached first.</li>
-        <li>Reports never include your workouts, health data or photos, and nothing is sent unless you send the email yourself.</li>
-        <li>If Mail is not set up on your iPhone, the app lets you share the report with another app or copy it, so you can email it to us.</li>
-      </ul>
-      <h2>Importing a plan</h2>
-      <p>RepCharge works with any training split. To bring in your own plan, import it as text in Settings › Plans. The app checks the text and previews the change before applying it. Here is a short example of plan text:</p>
-      <pre><code>Day 1 Upper
-Bench press 3 x 8 to 10
-Barbell row 3 x 8 to 10
-Overhead press 3 x 10 to 12
+    <a class="app-box repcharge" href="repcharge-support.html">
+      <img src="assets/repcharge-apple-touch-icon.png" alt="" width="96" height="96">
+      <div class="app-box-body">
+        <h2>RepCharge</h2>
+        <p>Strength training for iPhone.</p>
+        <span class="see">See RepCharge support</span>
+      </div>
+    </a>
 
-Day 2 Lower
-Squat 3 x 6 to 8
-Romanian deadlift 3 x 8 to 10
-Calf raise 3 x 12 to 15</code></pre>
-      <p>Change the days, exercises, sets and reps to match your own plan. RepCharge also includes a demo plan, labelled DEMO in the app. It is for illustration only and is not advice tailored to you.</p>
-      <h2>Backing up and restoring</h2>
-      <ul>
-        <li><strong>Back up:</strong> Settings › Backup › Export backup saves one file with the data in the app. Save it to Files or iCloud Drive. Backups are files you export yourself, and we never receive them. Health data is never in a backup, because the app never stores it.</li>
-        <li><strong>Restore:</strong> Settings › Backup › Import backup, then choose the file. The app shows what the backup holds, then you choose <strong>Replace everything</strong> (the app becomes exactly the backup) or <strong>Merge</strong> (what is in the backup and not yet in the app is added).</li>
-        <li>iCloud sync is not a backup: a workout deleted on one device is deleted everywhere. Keep exporting backups.</li>
-      </ul>
-      <h2>Reset all data</h2>
-      <p>Settings › Reset all data clears everything in the app. It offers to export a backup first.</p>
-      <ul>
-        <li>If iCloud sync is on, the copy in your iCloud account is removed too, along with the data on your other devices that sync with it.</li>
-        <li>If sync is off but you used it before, the iCloud copy is not touched. To remove it, open the Settings app › your name › iCloud › Storage › RepCharge, and delete its data.</li>
-      </ul>
-      <h2>Apple Health</h2>
-      <p>RepCharge reads Apple Health on your iPhone to show workout data. It never stores, copies, exports or sends health data. To change or remove access, open the Health app › Sharing › Apps › RepCharge.</p>
-      <h2>iPhone only</h2>
-      <p>RepCharge is for iPhone only. Running it on an iPad is not supported or guaranteed.</p>
-      <h2>Common questions</h2>
-      <p><strong>Where is my data stored?</strong> Everything stays on your iPhone. If you turn on iCloud sync, your workouts and progress photos are also stored in your own iCloud account, which Liquid Impulse Labs cannot access. Backups are files you export yourself.</p>
-      <p><strong>Does RepCharge keep my health data?</strong> No. The app reads Apple Health on your iPhone to show workout data, and never stores, copies, exports or sends it.</p>
-      <p><strong>Does RepCharge work offline?</strong> Yes.</p>
-      <h2>Contact</h2>
-      <ul>
-        <li>Help and Support: <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a></li>
-        <li>Crash reports or bugs from the app: <a href="mailto:bugs@liquidimpulselabs.com">bugs@liquidimpulselabs.com</a></li>
-        <li>Privacy and data requests: <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a></li>
-        <li>General enquiries: <a href="mailto:contact@liquidimpulselabs.com">contact@liquidimpulselabs.com</a></li>
-      </ul>
-    </section>
+    <a class="app-box holdtheflow" href="holdtheflow-support.html">
+      <img src="assets/holdtheflow-icon.png?v=3" alt="" width="96" height="96">
+      <div class="app-box-body">
+        <h2>Hold the Flow</h2>
+        <p>A game for iOS, in development.</p>
+        <span class="see">See Hold the Flow support</span>
+      </div>
+    </a>
 
-    <section class="app-doc holdtheflow" id="holdtheflow" aria-label="Hold the Flow">
-      <p class="meta"><strong>Hold the Flow, by Liquid Impulse Labs</strong></p>
-      <p>Hold the Flow is in development. This page describes how the game is being built, and we will add to it as release gets closer.</p>
-      <h2>Contact support</h2>
-      <p>Email <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a>. To help us help you sooner, tell us your device model, your iOS version, the level you were on and what happened.</p>
-      <h2>Purchases</h2>
-      <ul>
-        <li><strong>Restore purchases:</strong> the Supporter pack and water styles can be brought back on another device, or after deleting the game, with Restore purchases in the game's settings or the shop.</li>
-        <li><strong>Drops:</strong> Restore purchases cannot bring back Drops, because they are used up when you spend them. Instead, your Drops are part of your progress backup (see Your progress below). Drops do not expire.</li>
-        <li><strong>Waiting for approval:</strong> if Ask to Buy is on, the game shows that a purchase is waiting until a parent or carer approves it. Nothing is unlocked or charged until then.</li>
-        <li><strong>Refunds:</strong> purchases are handled by Apple. To ask for a refund, go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
-        <li>You never need to buy anything to finish the game.</li>
-      </ul>
-      <h2>Your progress</h2>
-      <ul>
-        <li>Your progress, stars, Drops and items are saved on your device. We do not hold a copy.</li>
-        <li>If you are signed in to Game Center, with iCloud Drive on, the game backs up your progress in your own iCloud account, so you can restore it if you delete the game or get a new phone. We cannot see it. Each device keeps its own backup, and devices do not share one game.</li>
-        <li>Restoring onto the same device, or a new phone that replaces it, moves your game there, including Drops you bought. Restoring onto a different device copies your progress, stars and earned Drops, but not Drops you bought.</li>
-        <li>Without Game Center or iCloud Drive there is no backup, so deleting the game deletes your progress and any Drops you have not spent, unless you restore a backup of your device. The Supporter pack and water styles always come back with Restore purchases.</li>
-        <li>Reset progress in the game's settings permanently deletes your progress from your device and its backup, including any Drops you have not spent. We cannot get them back.</li>
-      </ul>
-      <h2>Game Center and leaderboards</h2>
-      <ul>
-        <li>Game Center is optional, and the game works fully without it. If you are signed in, it also keeps your progress backup (see above).</li>
-        <li>Posting your scores is off until you turn it on in the game's settings. When it is on, other players can see your Game Center name and your scores.</li>
-        <li>You can turn it off at any time. You can manage Game Center in the Settings app › Game Center.</li>
-      </ul>
-      <h2>For parents and carers</h2>
-      <ul>
-        <li>The game has no adverts, no chat, no account and no tracking, and it does not ask for your child's name, age or email.</li>
-        <li>Posting scores to leaderboards is off until it is turned on.</li>
-        <li>To approve or block purchases, use Ask to Buy in Family Sharing, or the Settings app › Screen Time › Content &amp; Privacy Restrictions.</li>
-        <li>The game has flashing lights and lightning effects. See Playing safely in our <a href="terms.html#holdtheflow">terms</a>.</li>
-      </ul>
-      <h2>Common questions</h2>
-      <p><strong>Does the game need an internet connection?</strong> No. It can be played fully offline. Game Center leaderboards need a connection, and are optional.</p>
-      <p><strong>Where is my data stored?</strong> On your device, with a backup in your own iCloud account if you are signed in to Game Center. See our <a href="privacy.html#holdtheflow">privacy policy</a>.</p>
-      <h2>Contact</h2>
-      <ul>
-        <li>Help and Support: <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a></li>
-        <li>Privacy and data requests: <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a></li>
-        <li>General enquiries: <a href="mailto:contact@liquidimpulselabs.com">contact@liquidimpulselabs.com</a></li>
-      </ul>
-    </section>
-    <section class="app-doc ringlight" id="ringlight" aria-label="RingLight">
-      <p class="meta"><strong>RingLight, by Liquid Impulse Labs</strong></p>
-      <p>RingLight is an early version. The script version is tested on Windows 11. The .exe version is built from the same code, but has not yet been tested on its own. We will add to this page as it develops.</p>
-      <h2>Contact support</h2>
-      <p>Email <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a>. To help us help you sooner, tell us your Windows version, how many screens you use and what happened. If you can, attach the report from <code>RingLight.exe -Status</code> and the error log (see below).</p>
-      <h2>Getting started</h2>
-      <ul>
-        <li>Download RingLight from <a href="https://github.com/itsblakeanthony/ringlight">GitHub</a>. If it came as a ZIP, extract the whole ZIP first.</li>
-        <li>Double-click <code>build.cmd</code>. It uses the C# compiler that is part of Windows, so there is nothing to install, and it makes <code>RingLight.exe</code> next to it. That one file is the whole program.</li>
-        <li>Double-click <code>RingLight.exe</code> to start it. A soft white ring appears around your main screen.</li>
-        <li>Windows may warn before running <code>build.cmd</code>, because it came from the internet, or a <code>RingLight.exe</code> copied from another PC, because it is not signed. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-        <li>If your PC blocks unsigned programs, as many work PCs do, use the script version on the <code>cmd</code> branch. It is the same program.</li>
-      </ul>
-      <h2>Using RingLight</h2>
-      <ul>
-        <li><strong>Open the controls:</strong> click the small sun pill on the top of the ring, or the ring icon in the notification area (it may be under the <code>^</code> arrow).</li>
-        <li><strong>Turn the light on or off:</strong> press Ctrl+Alt+L, or use the switch at the top of the controls.</li>
-        <li><strong>Reach something under the ring:</strong> point at it. The light fades around the pointer and clicks pass through.</li>
-        <li><strong>On for now, Off for now:</strong> switching by hand in automatic mode lasts until automatic mode next switches the light, or a camera stops being used.</li>
-        <li><strong>Quit:</strong> open the controls and choose <strong>Quit</strong>.</li>
-      </ul>
-      <h2>Troubleshooting</h2>
-      <ul>
-        <li><strong>See what RingLight is doing:</strong> with RingLight running, open a Command Prompt or PowerShell window in its folder and run <code>.\RingLight.exe -Status</code> (script version: <code>powershell -NoProfile -ExecutionPolicy Bypass -File .\RingLight.ps1 -Status</code>). It shows what RingLight is doing and why, and saves the report as <code>%APPDATA%\RingLight\status.txt</code>.</li>
-        <li><strong>Errors:</strong> any errors are written to <code>%APPDATA%\RingLight\error.log</code>.</li>
-        <li><strong>Automatically says unavailable:</strong> it needs Windows to report which cameras are in use. On a PC that does not, RingLight stays in manual mode. Click it to try again.</li>
-        <li><strong>In low light is greyed out:</strong> it needs a PC with an ambient light sensor.</li>
-        <li><strong>Boost screen brightness does nothing:</strong> it works only on screens that accept brightness commands from the PC.</li>
-        <li><strong>Building again:</strong> quit RingLight first. Windows will not replace a program that is running.</li>
-      </ul>
-      <h2>Settings file</h2>
-      <p>Settings are kept in <code>%APPDATA%\RingLight\settings.ini</code>. Two things can only be set there. Edit the file while RingLight is not running.</p>
-      <ul>
-        <li><code>Latitude=51.5074</code> and <code>Longitude=-0.1278</code>: your position, for exact sunset and sunrise times. West and south are negative.</li>
-        <li><code>Hotkey=Ctrl+Shift+F9</code>: the shortcut that turns the light on and off. It must include Ctrl, Alt or Win. Use <code>None</code> for no shortcut.</li>
-      </ul>
-      <h2>Common questions</h2>
-      <p><strong>Does RingLight open my camera?</strong> No. It reads Windows' own report of which cameras are streaming.</p>
-      <p><strong>Why can't I see the ring in a screenshot?</strong> Hide from screen sharing is on by default. Turn it off in More options to include the ring.</p>
-      <p><strong>Where is my data stored?</strong> Only on your PC. See our <a href="privacy.html#ringlight">privacy policy</a>.</p>
-      <h2>Contact</h2>
-      <ul>
-        <li>Help and Support: <a href="mailto:support@liquidimpulselabs.com">support@liquidimpulselabs.com</a></li>
-        <li>Privacy and data requests: <a href="mailto:privacy@liquidimpulselabs.com">privacy@liquidimpulselabs.com</a></li>
-        <li>General enquiries: <a href="mailto:contact@liquidimpulselabs.com">contact@liquidimpulselabs.com</a></li>
-      </ul>
-    </section>
-    </div>
+    <a class="app-box ringlight" href="ringlight-support.html">
+      <img src="assets/ringlight-icon.png" alt="" width="96" height="96">
+      <div class="app-box-body">
+        <h2>RingLight</h2>
+        <p>Video call light for Windows.</p>
+        <span class="see">See RingLight support</span>
+      </div>
+    </a>
   </main>
 
   <footer class="site-footer">
