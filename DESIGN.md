@@ -94,7 +94,7 @@ Each part has one job. A variant is an option on the part, never a copy.
 | Badge | a short status | 24 high, 12 side padding, 12 bold, pill, spark outline | static |
 | Panel | any box of content | corners 16, padding 16 (24 wide), surface and line | static |
 | App box | an app on Home | panel with the strip on top, icon 64/96, badge, name 24 in brand words, one line, "See name ›" | the whole box is the link: hover, pressed, focus |
-| App hero | top of an app's page | art 220 with the wordmark, label, title 32, lead, strip under it | static |
+| App hero | top of an app's page | art exactly 220 wide (square app icon, no glow) with the wordmark centred under it, label, title 32, lead, strip under it | static |
 | Step card | one step of a how-to | panel with a 32 round number in spark fill | static |
 | Tick strip | a few short promises | 16 by 24 padding, corners 16, spark outline, ✓ in spark | static |
 | Expandable row | a question, or a section of Privacy and Terms | 44 high at least, title 19 bold, + and − in spark, lines between | closed, open, focus |
@@ -123,6 +123,8 @@ When one kind of part changes, check every place `KIT-INDEX.md` lists, and say w
 ## 7. Decision log
 One line per decision, newest first.
 
+- 4 Dec 2026: RingLight's website icon is a square app icon (dark tile lit warm by the ring), with no glow behind it; for the website only so far. Why: the old dark tile and glow looked heavy and smudged on the day page; Blake chose option B.
+- 4 Dec 2026: The app hero's picture column is exactly 220 wide, and a wider wordmark is centred under it rather than stretching it. Why: a font wider than the picture left an odd leftover that couldn't split into two equal gaps. Blake wants pixels exact, not a tolerance.
 - 4 Dec 2026: Header and footer stay copied into each page (no build step), and the check fails if they differ. Why: the site has no build step, and the check catches drift.
 - 4 Dec 2026: App page titles stay 32 on wide screens; only company pages go to 48. Why: on app pages the wordmark is the big element, and long titles at 48 crowd it.
 - 4 Dec 2026: Section and card titles are in text colour, not the app colour. Why: one job per colour; the app colour marks the app's name, strip and small touches.
@@ -139,6 +141,7 @@ One line per decision, newest first.
 
 ## 8. Lessons learned
 
+- 4 Dec 2026: The kit check passed on my machine but failed on GitHub, because GitHub's wider font made "Hold the Flow" wider than its picture and the picture's side gaps came out 14.53 and 14.55. Only one font had been tried. The column is now fixed at the picture's width, and new layouts should be checked with a wide font as well (GitHub's run does this on every push).
 - 4 Dec 2026: Couch Potato's page took its card colours from the app's kit while the others took only accents, so it looked singled out. Nothing said which parts of an app's kit the site takes. Rule 3 now says so, and the check fails on any card colour that is not a site token.
 - 3 Dec 2026: The header is copied by hand into all 8 pages, so two pull requests that each added an app clashed. The check now fails if the header or footer differs between pages.
 - 4 Dec 2026: A plain colour is not valid in a CSS `border-image`, so Couch Potato's hero strip vanished in the first build. Every `--page-strip` is now a gradient, even of one colour, and the check fails if any app hero or Home app box has no strip.

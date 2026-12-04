@@ -38,7 +38,6 @@
   --ringlight-cool: #C8DCFE;      /* RingLight small touches: the cool end of its colour slider */
   --ringlight-cool-text: #C8DCFE; /* RingLight small touches as words */
   --ringlight-glow: #FFF0D4;      /* RingLight: the cream ring in its icon (strip and the icon's glow) */
-  --ringlight-glow-soft: rgba(255, 240, 212, 0.25); /* the glow behind RingLight's icon */
   --cp-blue: #3B99FC;             /* Couch Potato brand and action: Royal Blue */
   --cp-blue-text: #3B99FC;        /* Couch Potato brand as words */
   --cp-action: #3B99FC;           /* Couch Potato main button: Royal Blue at night */

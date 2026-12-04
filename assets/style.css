@@ -213,10 +213,10 @@ h2 + .group-title { margin-top: var(--space-4); }
 .app-hero > div:last-child { flex: 1 1 320px; }
 .app-hero h1 { font-size: var(--text-h1); }
 .app-hero .lead { margin-bottom: var(--space-4); }
-.app-hero-art { flex: 0 0 var(--art); text-align: center; }
+.app-hero-art { flex: 0 0 var(--art); min-width: 0; } /* exactly the picture's width, whatever the font */
 .app-hero-art img { width: var(--art); height: auto; display: block; margin: 0 auto; }
-.ringlight .app-hero-art img { filter: drop-shadow(0 0 var(--space-6) var(--ringlight-glow-soft)); }
-.app-wordmark { font-size: var(--text-h1); font-weight: 800; line-height: var(--leading-tight); margin: var(--space-3) 0 0; white-space: nowrap; }
+.app-wordmark { font-size: var(--text-h1); font-weight: 800; line-height: var(--leading-tight); margin: var(--space-3) 0 0; white-space: nowrap;
+  width: max-content; position: relative; left: 50%; translate: -50% 0; } /* centred under the picture, even when wider than it */
 .app-wordmark span { color: var(--page-brand-text); }
 .app-hero + p { margin-top: var(--space-6); }
 
