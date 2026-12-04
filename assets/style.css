@@ -211,6 +211,7 @@ h2 + .group-title { margin-top: var(--space-4); }
 .app-box { flex-wrap: nowrap; align-items: flex-start; }
 .app-box .app-box-body { flex: 1 1 0; min-width: 0; }
 .app-box h2 { margin: var(--space-2) 0 var(--space-1); color: var(--page-brand-text); }
+.app-box-body > :first-child { margin-top: 0; } /* the first line of a box is level with the top of its icon */
 .app-box p { margin: 0 0 var(--space-3); color: var(--color-muted); }
 .app-box .see { color: var(--page-brand-text); font-weight: 700; }
 .app-box .see::after { content: " ›"; }
@@ -269,7 +270,7 @@ summary {
   font-size: var(--text-lead); font-weight: 700; line-height: var(--leading-tight);
 }
 summary::-webkit-details-marker { display: none; }
-summary h2, .legal summary h2 { margin: 0; font-size: var(--text-lead); } /* the row's title sits centred, with no heading gap above it */
+summary h2 { margin: 0; font-size: var(--text-lead); }
 summary::after {
   content: "›"; flex: none; color: var(--color-muted); font-size: var(--text-h2); font-weight: 400; line-height: 1;
   transition: transform var(--motion) var(--ease);
@@ -291,7 +292,8 @@ details p { color: var(--color-muted); }
 /* ---------- Support, Privacy and Terms ---------- */
 .legal .meta { color: var(--color-muted); }
 .legal h1 + .meta { margin-top: 0; }
-.legal h2 { margin: var(--space-6) 0 var(--space-3); }
+.legal .meta + .app-box { margin-top: var(--space-5); }
+.legal > h2 { margin: var(--space-6) 0 var(--space-3); } /* headings in the page text only, never inside a part */
 .legal h3 { font-size: var(--text-lead); }
 
 /* ---------- Footer ---------- */

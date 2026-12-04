@@ -5,7 +5,8 @@
 // Apple's contrast minimum, if a tappable part is under 44 high, if the
 // header, menu or footer differ between pages, if the menu stops behaving, if an
 // expandable row is not the one shared part, if an old Support, Privacy or Terms
-// link no longer reaches its app's page, or
+// link no longer reaches its app's page, if one kit part is spaced differently on
+// two pages, or
 // if any page, state or element was never measured.
 // It also writes KIT-INDEX.md: every kit part and where it is used.
 //
@@ -199,6 +200,7 @@ const seen = new Map();   // page -> Set of measured element ids
 const totals = new Map(); // page -> element count
 const index = {};         // part -> page -> count
 let states = 0;
+const spacing = {};       // part -> inside position -> value -> first page seen
 
 for (const page of pages) {
   seen.set(page, new Set());
@@ -237,6 +239,43 @@ for (const page of pages) {
       r.ids.forEach((id) => seen.get(page).add(id));
       states++;
       if (wName === 'desktop' && tName === 'night' && cName === 'standard' && menu === 'closed') {
+        // Same part, same spacing on every page: a page's own rules must never reach inside a part
+        const sig = await p.evaluate((parts) => {
+          const out = {}, bad = [];
+          const step = (el) => el.tagName.toLowerCase() + (el.classList.length ? '.' + [...el.classList].sort().join('.') : '') + (el.previousElementSibling ? '' : ':first') + (el.nextElementSibling ? '' : ':last');
+          for (const [name, sel] of parts) {
+            for (const part of document.querySelectorAll(sel)) {
+              if (part.closest('dialog')) continue;
+              const ps = getComputedStyle(part);
+              const add = (key, v) => { (out[name] = out[name] || {})[key] = v; };
+              add('(the part itself) padding', ps.padding);
+              part.querySelectorAll('*').forEach((el) => {
+                if (el.closest('dialog') !== part.closest('dialog')) return;
+                const cs = getComputedStyle(el);
+                if (cs.display === 'none') return;
+                let path = [], n = el;
+                while (n && n !== part) { path.unshift(step(n)); n = n.parentElement; }
+                const key = path.join(' > ');
+                add(key + ' margin', cs.margin);
+                add(key + ' padding', cs.padding);
+                add(key + ' text size', cs.fontSize);
+                // Nothing inside a part pushes itself down from the part's top edge
+                if (!el.previousElementSibling && parseFloat(cs.marginTop) > 0 && cs.display !== 'inline' && cs.position !== 'absolute') {
+                  add(key + ' gap above the first line', `${cs.marginTop} (must be 0)`);
+                  bad.push(`${name}: "${key}" is the first thing in its box but has a ${cs.marginTop} gap above it`);
+                }
+              });
+            }
+          }
+          return { out, bad };
+        }, PARTS).then((r) => { r.bad.forEach((x) => fail(`${page}: ${x}`)); return r.out; });
+        for (const [part, keys] of Object.entries(sig)) for (const [key, v] of Object.entries(keys)) {
+          const seenFor = ((spacing[part] = spacing[part] || {})[key] = spacing[part][key] || {});
+          if (!Object.keys(seenFor).length || seenFor[v]) { seenFor[v] = seenFor[v] || page; continue; }
+          const [otherV, otherPage] = Object.entries(seenFor)[0];
+          fail(`${page}: ${part}: "${key}" is ${v} here but ${otherV} on ${otherPage} (a page rule is reaching inside the part)`);
+          seenFor[v] = page;
+        }
         for (const [part, n] of Object.entries(r.parts)) {
           if (!n) continue;
           index[part] = index[part] || {};

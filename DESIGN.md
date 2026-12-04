@@ -11,7 +11,7 @@ The website is Liquid Impulse Labs, and it has one kit. Every page is built only
 1. **One job per colour.** A colour is never borrowed because it looks right.
 2. **Colour is never the only sign.** Links are underlined. The page you are on has a bar as well as a fill. Ticks have a ✓.
 3. **The website takes only an app's colours** (brand, action, small touches), never its cards, surfaces or layout.
-4. **Things belong inside their page.** The menu drawer is the only thing that sits on top of a page. No other pop-ups, toasts, sticky bars or floating buttons without Blake's yes.
+4. **Things belong inside their page.** The menu drawer is the only thing that sits on top of a page. The top bar stays at the top while scrolling (Blake's yes, 4 Dec 2026). No other pop-ups, toasts, sticky bars or floating buttons without Blake's yes.
 5. **Night and day follow the device.** There is no switch on the site. Increase Contrast gets stronger lines and secondary text.
 6. **Text is readable.** At least 4.5 to 1 against what it sits on, or 3 to 1 for text 24 and over (or 18.66 bold). Text sizes are in rem, so people can enlarge them.
 7. **One or two prominent buttons per screen.** On Home the app boxes are links, not buttons.
@@ -115,9 +115,10 @@ Everything belongs inside its page. The menu drawer is the only thing on top, wi
 3. fails if any page was never measured, or any element was never shown in any state;
 4. fails if the header or footer differs between pages;
 5. fails if any expandable row does not end in the shared ›, or anything draws its own + or − toggle;
-6. fails if an old Support, Privacy or Terms link (such as `privacy.html#repcharge` or `terms.html#htf-s3`) no longer reaches the app's own page;
-7. checks the menu: Tab reaches the menu button first, Enter opens it and moves focus in, Escape closes it and returns focus, and tapping the scrim closes it;
-8. writes `KIT-INDEX.md`.
+6. fails if a kit part is spaced differently on two pages, or if anything inside a part has a gap above it when it is the first thing in its box (a page's own rule reaching inside a part);
+7. fails if an old Support, Privacy or Terms link (such as `privacy.html#repcharge` or `terms.html#htf-s3`) no longer reaches the app's own page;
+8. checks the menu: Tab reaches the menu button first, Enter opens it and moves focus in, Escape closes it and returns focus, and tapping the scrim closes it;
+9. writes `KIT-INDEX.md`.
 
 When one kind of part changes, check every place `KIT-INDEX.md` lists, and say which.
 
@@ -146,6 +147,7 @@ One line per decision, newest first.
 
 ## 8. Lessons learned
 
+- 4 Dec 2026: The new Privacy, Support and Terms lists showed each app's name 32 below the top of its icon, with 48 above the first card. The same `.legal h2` page rule that pushed the section titles down was also reaching into the app boxes, and nothing compared a part across pages. Page heading rules now apply only to headings in the page text (`.legal > h2`), and the check fails if a part is spaced differently between pages or has a gap above its first line.
 - 4 Dec 2026: On Privacy and Terms, each section title inside an expandable row picked up the page's heading gap (32 above), so the title sat low and the + sat high. A more specific `.legal h2` rule beat `summary h2`. Rows now reset it, and the before and after pictures are checked for the arrow lining up with the title.
 - 4 Dec 2026: The kit check passed on my machine but failed on GitHub, because GitHub's wider font made "Hold the Flow" wider than its picture and the picture's side gaps came out 14.53 and 14.55. Only one font had been tried. The column is now fixed at the picture's width, and new layouts should be checked with a wide font as well (GitHub's run does this on every push).
 - 4 Dec 2026: Couch Potato's page took its card colours from the app's kit while the others took only accents, so it looked singled out. Nothing said which parts of an app's kit the site takes. Rule 3 now says so, and the check fails on any card colour that is not a site token.
