@@ -4,15 +4,15 @@
 // is not a design token in assets/tokens.css, if text is harder to read than
 // Apple's contrast minimum, if a tappable part is under 44 high, if the
 // header, menu or footer differ between pages, if the menu stops behaving, if an
-// expandable row is not the one shared part, if an old Support, Privacy or Terms
-// link no longer reaches its app's page, if one kit part is spaced differently on
+// expandable row is not the one shared part, if a link inside the site
+// points at a missing page or the site has an email link, if one kit part is spaced differently on
 // two pages, or
 // if any page, state or element was never measured.
 // It also writes KIT-INDEX.md: every kit part and where it is used.
 //
 // Run: node scripts/check-kit.mjs   (needs Playwright; tested with 1.63.0 on Node 22)
 
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
@@ -66,7 +66,6 @@ const PARTS = [
   ['Step card', '.steps li'],
   ['Tick strip', '.privacy-strip'],
   ['Expandable row', 'details:not(.menu-group)'],
-  ['Expandable row, menu size (Support, Privacy, Terms)', '.menu-group'],
   ['Note', '.note'],
   ['Small print row', '.app-details'],
   ['Code block', 'pre'],
@@ -189,7 +188,7 @@ import { extname } from 'node:path';
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'index.html';
-  try { res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' }); res.end(readFileSync(join(root, path))); }
+  try { const body = readFileSync(join(root, path)); res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' }); res.end(body); }
   catch { res.writeHead(404); res.end(); }
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -302,24 +301,13 @@ for (const page of pages.slice(1)) {
   }
 }
 
-// ---------- 5. Old Support, Privacy and Terms links reach the app's own page ----------
-{
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const p = await ctx.newPage();
-  const moves = [
-    ['privacy.html#repcharge', 'repcharge-privacy.html'],
-    ['support.html#holdtheflow', 'holdtheflow-support.html'],
-    ['terms.html#ringlight', 'ringlight-terms.html'],
-    ['privacy.html#rc-s7', 'repcharge-privacy.html#rc-s7'],
-    ['terms.html#htf-s3', 'holdtheflow-terms.html#htf-s3'],
-  ];
-  for (const [from, to] of moves) {
-    await p.goto('about:blank');
-    await p.goto(base + from);
-    await p.waitForURL((u) => u.href.endsWith(to), { timeout: 3000 }).catch(() => {});
-    if (!p.url().endsWith(to)) fail(`old link ${from} goes to ${p.url().replace(base, '')}, not ${to}`);
+// ---------- 5. Every link inside the site reaches a page that exists ----------
+for (const page of pages) {
+  const html = readFileSync(join(root, page), 'utf8');
+  for (const [, href] of html.matchAll(/href="([^"#:]+\.html)(#[^"]*)?"/g)) {
+    if (!existsSync(join(root, href))) fail(`${page}: links to ${href}, which does not exist`);
   }
-  await ctx.close();
+  if (/mailto:/.test(html)) fail(`${page}: has an email link (the site takes no emails, 4 Dec 2026)`);
 }
 
 // ---------- 6. The menu behaves ----------

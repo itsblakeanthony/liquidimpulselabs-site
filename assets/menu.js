@@ -30,16 +30,3 @@
   // A click on the dimmed page beside the drawer closes it
   drawer.addEventListener('click', function (e) { if (e.target === drawer) close(); });
 })();
-
-// Support, Privacy and Terms used to be one page each, with a part per app
-// (privacy.html#repcharge). Each app now has its own page, so an old link
-// goes straight to it, along with any section it pointed at.
-(function () {
-  var main = document.querySelector('main[data-moved]');
-  var hash = location.hash.slice(1);
-  if (!main || !hash) return;
-  var apps = { repcharge: 'repcharge', rc: 'repcharge', holdtheflow: 'holdtheflow', htf: 'holdtheflow', ringlight: 'ringlight', rl: 'ringlight' };
-  var app = apps[hash] || apps[hash.split('-')[0]];
-  if (!app) return;
-  location.replace(app + '-' + main.getAttribute('data-moved') + '.html' + (apps[hash] ? '' : '#' + hash));
-})();

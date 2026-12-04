@@ -1,6 +1,6 @@
 # Liquid Impulse Labs website design kit
 
-The website is Liquid Impulse Labs, and it has one kit. Every page is built only from the parts below. An app's page, its box on Home, its row in the menu and its Support, Privacy and Terms pages take **only that app's colours** from the app's own kit. Parts, sizes, spacing and card colours never change.
+The website is Liquid Impulse Labs, and it has one kit. Every page is built only from the parts below. An app's page, its box on Home and its row in the menu take **only that app's colours** from the app's own kit. Parts, sizes, spacing and card colours never change.
 
 - Values live in one place: `assets/tokens.css`. `assets/style.css` uses token names only.
 - `node scripts/check-kit.mjs` enforces this (section 6). `KIT-INDEX.md` lists every part and where it is used.
@@ -84,7 +84,7 @@ Each part has one job. A variant is an option on the part, never a copy.
 | Logo | home link | drop 32, name 17 bold, LABS 12 in yellow | hover, focus |
 | Icon button | menu and close | 44 square, corners 12, icon 22 | normal, hover (raised), pressed, focus |
 | Menu drawer | the site menu, the only overlay | at most 320 wide (86% of a phone), surface, scrim behind | slides in from the left (fades with Reduce Motion). Escape, the close button or the scrim closes it, and focus returns to the menu button |
-| Plain row | Home in the menu, and each app in the Support, Privacy and Terms lists (icon 24) | 44 high, 12 side padding, corners 12, 17 | normal, hover, pressed, focus, you are here (raised and a 3 bar) |
+| Plain row | Home in the menu (icon 24) | 44 high, 12 side padding, corners 12, 17 | normal, hover, pressed, focus, you are here (raised and a 3 bar) |
 | App row | an app in the menu | as plain row, icon 36, name 17 semibold, subtitle 14 muted | as plain row; you are here also shows the name in the app's colour |
 | Label | small capitals above a title or group | 12 bold, 0.12em spacing | page labels in spark; group and menu labels muted |
 | Main button | the one main action | 44 high, 16 side padding, 17 bold, corners 12 | normal, hover (lighter), pressed (darker), focus, disabled (raised, muted words) |
@@ -97,12 +97,12 @@ Each part has one job. A variant is an option on the part, never a copy.
 | App hero | top of an app's page | art exactly 220 wide (square app icon, no glow) with the wordmark centred under it, label, title 32, lead, strip under it | static |
 | Step card | one step of a how-to | panel with a 32 round number in spark fill | static |
 | Tick strip | a few short promises | 16 by 24 padding, corners 16, spark outline, ✓ in spark | static |
-| Expandable row | the one part for anything that opens in place: a question on an app page, a section of a privacy policy or terms, and Support, Privacy and Terms in the menu | 44 high at least, a › at the end in muted that turns to point down when open; on pages title 19 bold with lines between, in the menu 17 like a plain row | closed, open, hover (menu), pressed (menu), focus |
+| Expandable row | the one part for anything that opens in place: a question on an app page (and, if they come back, sections of privacy and terms pages and the menu groups) | 44 high at least, a › at the end in muted that turns to point down when open; on pages title 19 bold with lines between, in the menu 17 like a plain row | closed, open, hover (menu), pressed (menu), focus |
 | Note | small print under an app's page | 14 muted, 32 above | static |
 | Small print row | platform, price and maker under an app's page | 14 muted, 24 between | static |
 | Code block | example text to copy | surface, line, corners 12, 16 by 24 padding, 14 mono | static |
 | All caught up card | Couch Potato's sleepy potato | a panel, centred | static |
-| Footer | legal links, contact, copyright | 14, line above, links 44 high | links underline on hover |
+| Footer | what the site is, and copyright | 14, line above | none |
 
 ## 5. Layers
 Everything belongs inside its page. The menu drawer is the only thing on top, with the scrim behind it.
@@ -116,7 +116,7 @@ Everything belongs inside its page. The menu drawer is the only thing on top, wi
 4. fails if the header or footer differs between pages;
 5. fails if any expandable row does not end in the shared ›, or anything draws its own + or − toggle;
 6. fails if a kit part is spaced differently on two pages, or if anything inside a part has a gap above it when it is the first thing in its box (a page's own rule reaching inside a part);
-7. fails if an old Support, Privacy or Terms link (such as `privacy.html#repcharge` or `terms.html#htf-s3`) no longer reaches the app's own page;
+7. fails if a link inside the site points at a page that does not exist, or any page has an email link;
 8. checks the menu: Tab reaches the menu button first, Enter opens it and moves focus in, Escape closes it and returns focus, and tapping the scrim closes it;
 9. writes `KIT-INDEX.md`.
 
@@ -125,6 +125,7 @@ When one kind of part changes, check every place `KIT-INDEX.md` lists, and say w
 ## 7. Decision log
 One line per decision, newest first.
 
+- 4 Dec 2026: Support, Privacy and Terms pages, their menu groups and the footer links are removed, with every email address; the footer now says the site is Blake Jones's personal site, not a company. Why: Blake wants no legal obligations while no app is on sale; RingLight's licence and "as is" terms are in its GitHub repository. The kit check now fails on an email link or a link to a missing page.
 - 4 Dec 2026: Each app has its own Support, Privacy and Terms pages, listed under Support, Privacy and Terms in the menu; the old pages list the apps and old links are sent on. Why: Blake asked for it, so each app's documents are easy to find.
 - 4 Dec 2026: One expandable row for the whole site, with a › that turns down when open, in the menu and on pages. The app picker pills are gone. Why: Blake saw the menu's drop-down and the + and − sections were two parts doing one job.
 - 4 Dec 2026: Support, Privacy and Terms page titles are in title case (RingLight Privacy Policy); section headings and app taglines stay in sentence case. Why: Blake asked; it matches Apple's website.

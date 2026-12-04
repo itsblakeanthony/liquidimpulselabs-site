@@ -6,27 +6,26 @@ Every kit part, and the pages that use it (count on the page). The header, menu 
 
 | Part | Used on |
 | --- | --- |
-| Header | couchpotato.html (1), holdtheflow-privacy.html (1), holdtheflow-support.html (1), holdtheflow-terms.html (1), holdtheflow.html (1), index.html (1), privacy.html (1), repcharge-privacy.html (1), repcharge-support.html (1), repcharge-terms.html (1), repcharge.html (1), ringlight-privacy.html (1), ringlight-support.html (1), ringlight-terms.html (1), ringlight.html (1), support.html (1), terms.html (1) |
-| Logo | couchpotato.html (2), holdtheflow-privacy.html (2), holdtheflow-support.html (2), holdtheflow-terms.html (2), holdtheflow.html (2), index.html (2), privacy.html (2), repcharge-privacy.html (2), repcharge-support.html (2), repcharge-terms.html (2), repcharge.html (2), ringlight-privacy.html (2), ringlight-support.html (2), ringlight-terms.html (2), ringlight.html (2), support.html (2), terms.html (2) |
-| Icon button (menu, close) | couchpotato.html (2), holdtheflow-privacy.html (2), holdtheflow-support.html (2), holdtheflow-terms.html (2), holdtheflow.html (2), index.html (2), privacy.html (2), repcharge-privacy.html (2), repcharge-support.html (2), repcharge-terms.html (2), repcharge.html (2), ringlight-privacy.html (2), ringlight-support.html (2), ringlight-terms.html (2), ringlight.html (2), support.html (2), terms.html (2) |
-| Menu drawer | couchpotato.html (1), holdtheflow-privacy.html (1), holdtheflow-support.html (1), holdtheflow-terms.html (1), holdtheflow.html (1), index.html (1), privacy.html (1), repcharge-privacy.html (1), repcharge-support.html (1), repcharge-terms.html (1), repcharge.html (1), ringlight-privacy.html (1), ringlight-support.html (1), ringlight-terms.html (1), ringlight.html (1), support.html (1), terms.html (1) |
-| Plain row (menu) | couchpotato.html (10), holdtheflow-privacy.html (10), holdtheflow-support.html (10), holdtheflow-terms.html (10), holdtheflow.html (10), index.html (10), privacy.html (10), repcharge-privacy.html (10), repcharge-support.html (10), repcharge-terms.html (10), repcharge.html (10), ringlight-privacy.html (10), ringlight-support.html (10), ringlight-terms.html (10), ringlight.html (10), support.html (10), terms.html (10) |
-| App row (menu) | couchpotato.html (4), holdtheflow-privacy.html (4), holdtheflow-support.html (4), holdtheflow-terms.html (4), holdtheflow.html (4), index.html (4), privacy.html (4), repcharge-privacy.html (4), repcharge-support.html (4), repcharge-terms.html (4), repcharge.html (4), ringlight-privacy.html (4), ringlight-support.html (4), ringlight-terms.html (4), ringlight.html (4), support.html (4), terms.html (4) |
-| Label | couchpotato.html (6), holdtheflow-privacy.html (1), holdtheflow-support.html (1), holdtheflow-terms.html (1), holdtheflow.html (5), index.html (1), privacy.html (1), repcharge-privacy.html (1), repcharge-support.html (1), repcharge-terms.html (1), repcharge.html (5), ringlight-privacy.html (1), ringlight-support.html (1), ringlight-terms.html (1), ringlight.html (5), support.html (1), terms.html (1) |
+| Header | couchpotato.html (1), holdtheflow.html (1), index.html (1), repcharge.html (1), ringlight.html (1) |
+| Logo | couchpotato.html (2), holdtheflow.html (2), index.html (2), repcharge.html (2), ringlight.html (2) |
+| Icon button (menu, close) | couchpotato.html (2), holdtheflow.html (2), index.html (2), repcharge.html (2), ringlight.html (2) |
+| Menu drawer | couchpotato.html (1), holdtheflow.html (1), index.html (1), repcharge.html (1), ringlight.html (1) |
+| Plain row (menu) | couchpotato.html (1), holdtheflow.html (1), index.html (1), repcharge.html (1), ringlight.html (1) |
+| App row (menu) | couchpotato.html (4), holdtheflow.html (4), index.html (4), repcharge.html (4), ringlight.html (4) |
+| Label | couchpotato.html (6), holdtheflow.html (5), index.html (1), repcharge.html (5), ringlight.html (5) |
 | Main button | ringlight.html (1) |
 | Second button | not used yet |
 | Cancel | not used yet |
-| Link | holdtheflow-privacy.html (18), holdtheflow-support.html (8), holdtheflow-terms.html (9), repcharge-privacy.html (17), repcharge-support.html (7), repcharge-terms.html (7), repcharge.html (1), ringlight-privacy.html (5), ringlight-support.html (7), ringlight-terms.html (5), ringlight.html (2) |
+| Link | ringlight.html (1) |
 | Badge | index.html (4) |
 | Panel | couchpotato.html (15), holdtheflow.html (14), repcharge.html (18), ringlight.html (9) |
-| App box (Home) | index.html (4), privacy.html (3), support.html (3), terms.html (3) |
+| App box (Home) | index.html (4) |
 | App hero | couchpotato.html (1), holdtheflow.html (1), repcharge.html (1), ringlight.html (1) |
 | Step card | couchpotato.html (3), holdtheflow.html (3), repcharge.html (3), ringlight.html (3) |
 | Tick strip | holdtheflow.html (1), repcharge.html (1), ringlight.html (1) |
-| Expandable row | holdtheflow-privacy.html (16), holdtheflow-terms.html (23), holdtheflow.html (4), repcharge-privacy.html (17), repcharge-terms.html (22), repcharge.html (5), ringlight-privacy.html (8), ringlight.html (5) |
-| Expandable row, menu size (Support, Privacy, Terms) | couchpotato.html (3), holdtheflow-privacy.html (3), holdtheflow-support.html (3), holdtheflow-terms.html (3), holdtheflow.html (3), index.html (3), privacy.html (3), repcharge-privacy.html (3), repcharge-support.html (3), repcharge-terms.html (3), repcharge.html (3), ringlight-privacy.html (3), ringlight-support.html (3), ringlight-terms.html (3), ringlight.html (3), support.html (3), terms.html (3) |
+| Expandable row | holdtheflow.html (4), repcharge.html (5), ringlight.html (5) |
 | Note | holdtheflow.html (1), repcharge.html (1), ringlight.html (1) |
 | Small print row | couchpotato.html (1), holdtheflow.html (1), repcharge.html (1), ringlight.html (1) |
-| Code block | repcharge-support.html (1) |
+| Code block | not used yet |
 | All caught up card (Couch Potato) | couchpotato.html (1) |
-| Footer | couchpotato.html (1), holdtheflow-privacy.html (1), holdtheflow-support.html (1), holdtheflow-terms.html (1), holdtheflow.html (1), index.html (1), privacy.html (1), repcharge-privacy.html (1), repcharge-support.html (1), repcharge-terms.html (1), repcharge.html (1), ringlight-privacy.html (1), ringlight-support.html (1), ringlight-terms.html (1), ringlight.html (1), support.html (1), terms.html (1) |
+| Footer | couchpotato.html (1), holdtheflow.html (1), index.html (1), repcharge.html (1), ringlight.html (1) |
