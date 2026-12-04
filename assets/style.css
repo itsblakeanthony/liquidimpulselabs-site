@@ -5,7 +5,7 @@
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 button { font: inherit; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--control) + var(--space-2) * 2 + var(--space-4)); } /* a jump to a heading stops below the top bar */
 body {
   margin: 0;
   background: var(--color-bg);
@@ -43,7 +43,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ---------- Header ---------- */
-.site-header { border-bottom: var(--line) solid var(--color-line); }
+.site-header {
+  position: sticky; top: 0; z-index: 10; /* stays at the top while the page scrolls */
+  background: var(--color-bar); -webkit-backdrop-filter: var(--bar-frost); backdrop-filter: var(--bar-frost);
+  border-bottom: var(--line) solid var(--color-line);
+}
 .site-header .inner {
   max-width: var(--page-width); margin: 0 auto;
   padding: var(--space-2) var(--space-4);

@@ -80,7 +80,7 @@ Each part has one job. A variant is an option on the part, never a copy.
 
 | Part | Job | Sizes | States and behaviour |
 | --- | --- | --- | --- |
-| Header | logo and menu button | 8 above and below, line under | the same on every page |
+| Header | logo and menu button | 8 above and below, line under; stays at the top while scrolling, see-through page colour with a frosted blur (solid with Increase Contrast or Reduce Transparency) | the same on every page |
 | Logo | home link | drop 32, name 17 bold, LABS 12 in yellow | hover, focus |
 | Icon button | menu and close | 44 square, corners 12, icon 22 | normal, hover (raised), pressed, focus |
 | Menu drawer | the site menu, the only overlay | at most 320 wide (86% of a phone), surface, scrim behind | slides in from the left (fades with Reduce Motion). Escape, the close button or the scrim closes it, and focus returns to the menu button |
@@ -123,6 +123,7 @@ When one kind of part changes, check every place `KIT-INDEX.md` lists, and say w
 ## 7. Decision log
 One line per decision, newest first.
 
+- 4 Dec 2026: The top bar stays at the top while you scroll, see-through and frosted like Apple's website, and solid with Increase Contrast or Reduce Transparency. Links that jump to a section stop below it. Why: Blake asked for the menu to stay put, and chose the frosted option (B).
 - 4 Dec 2026: RingLight's website icon is a square app icon (dark tile lit warm by the ring), with no glow behind it; for the website only so far. Why: the old dark tile and glow looked heavy and smudged on the day page; Blake chose option B.
 - 4 Dec 2026: The app hero's picture column is exactly 220 wide, and a wider wordmark is centred under it rather than stretching it. Why: a font wider than the picture left an odd leftover that couldn't split into two equal gaps. Blake wants pixels exact, not a tolerance.
 - 4 Dec 2026: Header and footer stay copied into each page (no build step), and the check fails if they differ. Why: the site has no build step, and the check catches drift.
